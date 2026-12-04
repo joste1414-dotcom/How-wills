@@ -136,10 +136,10 @@
                             <span class="text-gradient-hw">HOT WHEELS</span> <span class="text-white">WORLD TOUR</span>
                         </h1>
                         <span id="header-progress-pill" class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800/90 text-hw-fire border border-hw-fire/30">
-                            0/1159 Desbloqueados
+                            0/45,000 Desbloqueados
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 truncate mt-0.5">16 Mapas Mundiales &bull; 1,159 Carros Icónicos &bull; Escanea carro + base para desbloquear</p>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">32 Mapas Mundiales &bull; 45,000 Carros Icónicos &bull; Escanea carro + base para desbloquear</p>
                 </div>
             </div>
 
@@ -188,13 +188,13 @@
             <!-- Barra superior de selección de autopistas por origen/estilo -->
             <div class="p-4 border-b border-hw-border bg-slate-950/70 flex flex-col gap-3">
                 <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selecciona Autopista Mundial (16 Mapas):</span>
-                    <span id="track-subtitle" class="text-[11px] text-slate-400 truncate hidden sm:inline">Observa autos de los 16 mapas mundiales haciendo acrobacias simultáneas</span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selecciona Autopista Mundial (32 Mapas):</span>
+                    <span id="track-subtitle" class="text-[11px] text-slate-400 truncate hidden sm:inline">Observa autos de los 32 mapas mundiales haciendo acrobacias simultáneas</span>
                 </div>
-                <!-- Botones de autopistas temáticas mundiales (16 Mapas + Global) -->
+                <!-- Botones de autopistas temáticas mundiales (32 Mapas + Global) -->
                 <div class="flex flex-wrap gap-1.5" id="track-selector-buttons">
                     <button onclick="selectTrack('all')" data-track="all" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-hw-track text-white shadow cursor-pointer transition-all">
-                        🌍 Mundo Completo (1,159)
+                        🌍 Mundo Completo (45,000)
                     </button>
                     <button onclick="selectTrack('japan')" data-track="japan" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇯🇵 Japón JDM
@@ -231,6 +231,54 @@
                     </button>
                     <button onclick="selectTrack('latam')" data-track="latam" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🌎 Sudamérica Andes
+                    </button>
+                    <button onclick="selectTrack('peru')" data-track="peru" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇵🇪 Perú Machu Picchu &amp; Dakar
+                    </button>
+                    <button onclick="selectTrack('brazil')" data-track="brazil" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇧🇷 Brasil Interlagos &amp; Río
+                    </button>
+                    <button onclick="selectTrack('spain')" data-track="spain" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇪🇸 España Barcelona &amp; Montmeló
+                    </button>
+                    <button onclick="selectTrack('monaco')" data-track="monaco" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇲🇨 Mónaco Casino &amp; Puerto
+                    </button>
+                    <button onclick="selectTrack('china')" data-track="china" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇨🇳 China Gran Muralla &amp; Shanghái
+                    </button>
+                    <button onclick="selectTrack('egypt')" data-track="egypt" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇪🇬 Egipto Pirámides de Giza
+                    </button>
+                    <button onclick="selectTrack('iceland')" data-track="iceland" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇮🇸 Islandia Volcán &amp; Géiseres
+                    </button>
+                    <button onclick="selectTrack('moon')" data-track="moon" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🚀 Base Lunar Gravedad Cero
+                    </button>
+                    <button onclick="selectTrack('argentina')" data-track="argentina" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇦🇷 Argentina Patagonia &amp; Obelisco
+                    </button>
+                    <button onclick="selectTrack('chile')" data-track="chile" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇨🇱 Chile Atacama &amp; Torres del Paine
+                    </button>
+                    <button onclick="selectTrack('colombia')" data-track="colombia" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇨🇴 Colombia Cartagena &amp; Nevados
+                    </button>
+                    <button onclick="selectTrack('india')" data-track="india" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇮🇳 India Taj Mahal &amp; Buddh GP
+                    </button>
+                    <button onclick="selectTrack('greece')" data-track="greece" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇬🇷 Grecia Acrópolis &amp; Santorini
+                    </button>
+                    <button onclick="selectTrack('southafrica')" data-track="southafrica" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇿🇦 Sudáfrica Safari &amp; Table Mountain
+                    </button>
+                    <button onclick="selectTrack('singapore')" data-track="singapore" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🇸🇬 Singapur Marina Bay F1 Nocturno
+                    </button>
+                    <button onclick="selectTrack('atlantis')" data-track="atlantis" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                        🌊 Atlántida Túnel Submarino Neón
                     </button>
                     <button onclick="selectTrack('canada')" data-track="canada" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇨🇦 Canadá Ice Rally
@@ -282,8 +330,8 @@
             <div class="bg-hw-panel border border-hw-border rounded-2xl p-4 flex items-start justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Catálogo Mundial</p>
-                    <p id="kpi-total" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">1159</p>
-                    <p class="text-[11px] text-slate-500 mt-1">En 16 mapas internacionales</p>
+                    <p id="kpi-total" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">45,000</p>
+                    <p class="text-[11px] text-slate-500 mt-1">En 32 mapas internacionales</p>
                 </div>
                 <div class="p-2.5 rounded-xl bg-slate-800/80 text-slate-300">
                     <i data-lucide="globe" class="w-5 h-5"></i>
@@ -304,7 +352,7 @@
             <div class="bg-hw-panel border border-amber-500/25 rounded-2xl p-4 flex items-start justify-between">
                 <div>
                     <p class="text-xs font-semibold uppercase tracking-wider text-hw-fire">Bloqueados en Pista</p>
-                    <p id="kpi-locked" class="font-display font-extrabold text-3xl sm:text-4xl text-hw-fire mt-1">1159</p>
+                    <p id="kpi-locked" class="font-display font-extrabold text-3xl sm:text-4xl text-hw-fire mt-1">45,000</p>
                     <p class="text-[11px] text-slate-500 mt-1">Corriendo como siluetas</p>
                 </div>
                 <div class="p-2.5 rounded-xl bg-amber-500/10 text-hw-fire">
@@ -338,13 +386,13 @@
                 <!-- Pestañas de estado -->
                 <div class="flex flex-wrap sm:flex-nowrap p-1 bg-hw-navy rounded-xl border border-hw-border gap-1">
                     <button id="tab-all" onclick="setStatusTab('all')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer whitespace-nowrap">
-                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(1159)</span>
+                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(45,000)</span>
                     </button>
                     <button id="tab-unlocked" onclick="setStatusTab('unlocked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
                         Desbloqueados <span id="tab-count-unlocked" class="ml-1 opacity-85">(0)</span>
                     </button>
                     <button id="tab-locked" onclick="setStatusTab('locked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
-                        Bloqueados <span id="tab-count-locked" class="ml-1 opacity-85">(1159)</span>
+                        Bloqueados <span id="tab-count-locked" class="ml-1 opacity-85">(45,000)</span>
                     </button>
                 </div>
 
@@ -355,14 +403,14 @@
                         <input
                             type="text"
                             id="search-input"
-                            oninput="renderGarage()"
-                            placeholder="Buscar modelo, país o serie..."
+                            oninput="onSearchInput()"
+                            placeholder="Buscar modelo, #número o país..."
                             class="w-full bg-hw-navy border border-hw-border focus:border-hw-track rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 outline-none"
                         >
                     </div>
                     <div class="relative sm:w-72">
                         <select id="origin-filter" onchange="onOriginFilterChange()" class="w-full bg-hw-navy border border-hw-border focus:border-hw-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none appearance-none cursor-pointer">
-                            <option value="all">🌍 Todos los Mapas Mundiales (16)</option>
+                            <option value="all">🌍 Todos los Mapas Mundiales (32)</option>
                             <option value="japan">🇯🇵 Japón - JDM Tokyo Drift</option>
                             <option value="usa">🇺🇸 EE.UU. - Muscle &amp; Desert Canyon</option>
                             <option value="italy">🇮🇹 Italia - Maranello &amp; Monza</option>
@@ -375,6 +423,22 @@
                             <option value="uae">🇦🇪 Emiratos Árabes - Dubái Gold &amp; Dunes</option>
                             <option value="mexico">🇲🇽 México - Baja 1000 &amp; Teotihuacán</option>
                             <option value="latam">🌎 Sudamérica - Andes &amp; Amazonas</option>
+                            <option value="peru">🇵🇪 Perú - Machu Picchu &amp; Dunas de Ica</option>
+                            <option value="brazil">🇧🇷 Brasil - Interlagos &amp; Cristo Redentor</option>
+                            <option value="spain">🇪🇸 España - Barcelona &amp; Montmeló GP</option>
+                            <option value="monaco">🇲🇨 Mónaco - Montecarlo &amp; Túnel F1</option>
+                            <option value="china">🇨🇳 China - Gran Muralla &amp; Shanghái</option>
+                            <option value="egypt">🇪🇬 Egipto - Pirámides de Giza &amp; Esfinge</option>
+                            <option value="iceland">🇮🇸 Islandia - Volcán &amp; Géiseres Árticos</option>
+                            <option value="moon">🚀 Base Lunar - Gravedad Cero Orbital</option>
+                            <option value="argentina">🇦🇷 Argentina - Patagonia &amp; Obelisco Buenos Aires</option>
+                            <option value="chile">🇨🇱 Chile - Desierto de Atacama &amp; Torres del Paine</option>
+                            <option value="colombia">🇨🇴 Colombia - Cartagena Murallas &amp; Nevados</option>
+                            <option value="india">🇮🇳 India - Taj Mahal &amp; Circuito Buddh</option>
+                            <option value="greece">🇬🇷 Grecia - Acrópolis &amp; Acantilados Santorini</option>
+                            <option value="southafrica">🇿🇦 Sudáfrica - Safari &amp; Table Mountain</option>
+                            <option value="singapore">🇸🇬 Singapur - Marina Bay F1 Nocturno</option>
+                            <option value="atlantis">🌊 Atlántida - Túnel Submarino Abisal</option>
                             <option value="canada">🇨🇦 Canadá - Rocky Mountains Ice Rally</option>
                             <option value="sth">🏆 Edición Especial - Super Treasure Hunts ($TH)</option>
                             <option value="pop">🎬 Hollywood - HW Screen Time &amp; Cine</option>
@@ -392,17 +456,17 @@
                 <!-- Tarjetas generadas dinámicamente -->
             </div>
 
-            <!-- Controles de Paginación / Carga progresiva para los 1,159 modelos -->
+            <!-- Controles de Paginación / Carga progresiva para los 45,000 modelos -->
             <div id="pagination-controls" class="hidden mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-hw-panel border border-hw-border rounded-2xl p-4">
                 <p id="pagination-info" class="text-xs sm:text-sm text-slate-400 font-medium">
-                    Mostrando 1 - 48 de 1,159 modelos
+                    Mostrando 1 - 48 de 45,000 modelos
                 </p>
                 <div class="flex items-center gap-2">
                     <button id="btn-prev-page" onclick="changeGaragePage(-1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
                         &larr; Anterior
                     </button>
                     <span id="pagination-page-badge" class="px-3 py-2 rounded-xl bg-hw-navy border border-hw-border text-xs font-mono font-bold text-hw-fire">
-                        Pág 1 / 25
+                        Pág 1 / 938
                     </span>
                     <button id="btn-next-page" onclick="changeGaragePage(1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
                         Siguiente &rarr;
@@ -459,11 +523,20 @@
 
             <!-- Contenido desplazable del escáner -->
             <div class="p-5 space-y-4 overflow-y-auto">
-                <!-- Selector de modelo (si entró desde el botón superior derecho o desea cambiar modelo) -->
-                <div class="bg-hw-navy border border-hw-border rounded-2xl p-3 space-y-1.5">
-                    <label for="scanner-car-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                        Modelo a Desbloquear en Pista y Garaje:
-                    </label>
+                <!-- Buscador rápido + Selector de modelo -->
+                <div class="bg-hw-navy border border-hw-border rounded-2xl p-3 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <label for="scanner-car-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                            Modelo a Desbloquear en Pista y Garaje:
+                        </label>
+                        <input
+                            type="text"
+                            id="scanner-quick-search"
+                            oninput="populateScannerCarDropdown()"
+                            placeholder="Filtrar #número o nombre..."
+                            class="w-40 sm:w-48 bg-slate-950 border border-hw-border focus:border-hw-fire rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 outline-none"
+                        >
+                    </div>
                     <div class="relative">
                         <select id="scanner-car-select" onchange="onScannerCarChange()" class="w-full bg-slate-900 border border-hw-border focus:border-hw-track rounded-xl px-3.5 py-2.5 text-sm font-semibold text-white outline-none appearance-none cursor-pointer">
                             <!-- Opciones cargadas dinámicamente -->
@@ -596,11 +669,11 @@
     <!-- LÓGICA DE AUTOPISTAS 2D, ACROBACIAS, ESCÁNER 2 PASOS Y GARAJE         -->
     <!-- ===================================================================== -->
     <script>
-        const STORAGE_KEY = 'hw_world_tour_encyclopedia_v5';
+        const STORAGE_KEY = 'hw_world_tour_encyclopedia_v9_45000';
         const PAGE_SIZE = 48;
 
         /**
-         * Definición de los 16 mapas/autopistas temáticas mundiales con su escenario distintivo
+         * Definición de los 32 mapas/autopistas temáticas mundiales con su escenario distintivo
          */
         const TRACK_THEMES = {
             japan: {
@@ -722,6 +795,166 @@
                 skyBottom: '#0F453E',
                 scenery: 'latam_andes',
                 desc: 'Ruta de alta montaña cruzando cumbres andinas, terrazas incas y selva amazónica'
+            },
+            peru: {
+                id: 'peru',
+                label: '🇵🇪 Perú - Machu Picchu & Dunas de Ica',
+                shortLabel: 'Perú • Machu Picchu',
+                badgeColor: '#EF4444',
+                skyTop: '#170914',
+                skyBottom: '#3D1628',
+                scenery: 'peru_machupicchu',
+                desc: 'Ciudadela sagrada de Machu Picchu, Huayna Picchu y dunas del Rally Dakar en Paracas'
+            },
+            brazil: {
+                id: 'brazil',
+                label: '🇧🇷 Brasil - Interlagos & Río de Janeiro',
+                shortLabel: 'Brasil • Interlagos',
+                badgeColor: '#22C55E',
+                skyTop: '#041E14',
+                skyBottom: '#0E4F33',
+                scenery: 'brazil_rio',
+                desc: 'Curvas de Interlagos frente al Pan de Azúcar, Cristo Redentor y bahía de Copacabana'
+            },
+            spain: {
+                id: 'spain',
+                label: '🇪🇸 España - Barcelona & Montmeló GP',
+                shortLabel: 'España • Barcelona GP',
+                badgeColor: '#F59E0B',
+                skyTop: '#240E05',
+                skyBottom: '#5E270C',
+                scenery: 'spain_sagrada',
+                desc: 'Autopista mediterránea junto a las torres de la Sagrada Familia y el Circuit de Catalunya'
+            },
+            monaco: {
+                id: 'monaco',
+                label: '🇲🇨 Mónaco - Montecarlo & Túnel F1',
+                shortLabel: 'Mónaco • Montecarlo',
+                badgeColor: '#38BDF8',
+                skyTop: '#061329',
+                skyBottom: '#153466',
+                scenery: 'monaco_harbor',
+                desc: 'Curva del Casino de Montecarlo, yates iluminados y recta del puerto deportivo'
+            },
+            china: {
+                id: 'china',
+                label: '🇨🇳 China - Gran Muralla & Shanghái',
+                shortLabel: 'China • Gran Muralla',
+                badgeColor: '#F43F5E',
+                skyTop: '#1F0610',
+                skyBottom: '#4F1126',
+                scenery: 'china_wall',
+                desc: 'Recorrido nocturno sobre la Gran Muralla China y la Torre Perla Oriental de Shanghái'
+            },
+            egypt: {
+                id: 'egypt',
+                label: '🇪🇬 Egipto - Pirámides de Giza & Esfinge',
+                shortLabel: 'Egipto • Giza Pyramids',
+                badgeColor: '#EAB308',
+                skyTop: '#1F1504',
+                skyBottom: '#593D0B',
+                scenery: 'egypt_giza',
+                desc: 'Salto acrobático frente a las Tres Pirámides de Giza bajo un cielo estrellado del Nilo'
+            },
+            iceland: {
+                id: 'iceland',
+                label: '🇮🇸 Islandia - Volcán & Géiseres Árticos',
+                shortLabel: 'Islandia • Volcán & Hielo',
+                badgeColor: '#22D3EE',
+                skyTop: '#061524',
+                skyBottom: '#143B59',
+                scenery: 'iceland_volcano',
+                desc: 'Pista naranja entre glaciares azules, géiseres de vapor y un volcán activo con lava'
+            },
+            moon: {
+                id: 'moon',
+                label: '🚀 Base Lunar - Gravedad Cero Orbital',
+                shortLabel: 'Espacio • Base Lunar',
+                badgeColor: '#A855F7',
+                skyTop: '#02040A',
+                skyBottom: '#111827',
+                scenery: 'moon_base',
+                desc: 'Cráteres lunares, estación espacial y el planeta Tierra brillando en el horizonte cósmico'
+            },
+            argentina: {
+                id: 'argentina',
+                label: '🇦🇷 Argentina - Patagonia & Obelisco',
+                shortLabel: 'Argentina • Patagonia',
+                badgeColor: '#38BDF8',
+                skyTop: '#051526',
+                skyBottom: '#133C66',
+                scenery: 'argentina_patagonia',
+                desc: 'Glaciar Perito Moreno, picos del Fitz Roy y el Obelisco porteño iluminado de noche'
+            },
+            chile: {
+                id: 'chile',
+                label: '🇨🇱 Chile - Atacama & Torres del Paine',
+                shortLabel: 'Chile • Atacama Rally',
+                badgeColor: '#EF4444',
+                skyTop: '#1C0A14',
+                skyBottom: '#4D1A2B',
+                scenery: 'chile_atacama',
+                desc: 'Observatorios astronómicos en el Desierto de Atacama y las agujas de Torres del Paine'
+            },
+            colombia: {
+                id: 'colombia',
+                label: '🇨🇴 Colombia - Cartagena & Nevados',
+                shortLabel: 'Colombia • Caribe & Andes',
+                badgeColor: '#FACC15',
+                skyTop: '#1A1304',
+                skyBottom: '#473409',
+                scenery: 'colombia_cartagena',
+                desc: 'Murallas iluminadas de Cartagena de Indias, palmeras caribeñas y cumbres nevadas'
+            },
+            india: {
+                id: 'india',
+                label: '🇮🇳 India - Taj Mahal & Buddh GP',
+                shortLabel: 'India • Taj Mahal',
+                badgeColor: '#F97316',
+                skyTop: '#1F0F06',
+                skyBottom: '#572B10',
+                scenery: 'india_tajmahal',
+                desc: 'Cúpula de mármol blanco y minaretes del Taj Mahal reflejados bajo la luna llena'
+            },
+            greece: {
+                id: 'greece',
+                label: '🇬🇷 Grecia - Acrópolis & Santorini',
+                shortLabel: 'Grecia • Acrópolis',
+                badgeColor: '#60A5FA',
+                skyTop: '#06152D',
+                skyBottom: '#163D7A',
+                scenery: 'greece_acropolis',
+                desc: 'Columnas del Partenón en Atenas y cúpulas azules sobre el mar Egeo de Santorini'
+            },
+            southafrica: {
+                id: 'southafrica',
+                label: '🇿🇦 Sudáfrica - Safari & Table Mountain',
+                shortLabel: 'Sudáfrica • Cape Town',
+                badgeColor: '#10B981',
+                skyTop: '#061D13',
+                skyBottom: '#124D32',
+                scenery: 'southafrica_safari',
+                desc: 'Meseta de Table Mountain en Ciudad del Cabo y acacias de la sabana africana al ocaso'
+            },
+            singapore: {
+                id: 'singapore',
+                label: '🇸🇬 Singapur - Marina Bay F1 Nocturno',
+                shortLabel: 'Singapur • Marina Bay',
+                badgeColor: '#EC4899',
+                skyTop: '#0A0621',
+                skyBottom: '#231354',
+                scenery: 'singapore_marinabay',
+                desc: 'Torres de Marina Bay Sands, superárboles iluminados y circuito urbano nocturno'
+            },
+            atlantis: {
+                id: 'atlantis',
+                label: '🌊 Atlántida - Túnel Submarino Abisal',
+                shortLabel: 'Océano • Atlántida',
+                badgeColor: '#22D3EE',
+                skyTop: '#02131F',
+                skyBottom: '#073B59',
+                scenery: 'atlantis_ocean',
+                desc: 'Templos sumergidos bioluminiscentes, corales neón y burbujas en las profundidades'
             },
             canada: {
                 id: 'canada',
@@ -962,8 +1195,8 @@
         ];
 
         /**
-         * Generador determinista de 999 modelos adicionales (#161 al #1159)
-         * distribuidos entre los 16 mapas internacionales con variantes auténticas de Hot Wheels.
+         * Generador determinista de 29,840 modelos adicionales (#00161 al #30000,
+         * sumando +10,010 carritos nuevos a los 19,990 existentes) distribuidos en los 24 mapas mundiales.
          */
         function buildFullWorldCatalog() {
             const extraByOrigin = {
@@ -1111,6 +1344,198 @@
                     ['Volkswagen Gol GTI', 'HW Hot Hatches', '1989', 'hatch'],
                     ['Puma GTE 1600', 'HW Retro Racers', '1974', 'jdm']
                 ],
+                peru: [
+                    ['Toyota Hilux Dakar Perú', 'Baja Blazers', '2019', 'truck'],
+                    ['Mini All4 Racing Paracas', 'HW Rally', '2018', 'truck'],
+                    ['Peugeot 3008 DKR Maxi', 'Baja Blazers', '2018', 'truck'],
+                    ['Toyota Land Cruiser Prado 4x4', 'HW Off-Road', '2020', 'truck'],
+                    ['Ford Ranger Dakar Pisco', 'HW Hot Trucks', '2021', 'truck'],
+                    ['Mitsubishi Montero Evolution', 'HW Rally', '2003', 'truck'],
+                    ['Volkswagen Amarok V6 Andes', 'HW Off-Road', '2022', 'truck'],
+                    ['Subaru Impreza Caminos del Inca', 'HW Rally', '2006', 'jdm'],
+                    ['Nissan Navara Desert Runner', 'Baja Blazers', '2019', 'truck'],
+                    ['Can-Am Maverick X3 Dune', 'HW Daredevils', '2022', 'truck']
+                ],
+                brazil: [
+                    ['Volkswagen SP2 Interlagos', 'HW Boulevard', '1973', 'jdm'],
+                    ['Chevrolet Opala Diplomata 4.1', 'Muscle Mania', '1988', 'muscle'],
+                    ['McLaren MP4/4 Senna Tribute', 'HW Race Day', '1988', 'super'],
+                    ['Puma GTB S2 V6', 'HW Retro Racers', '1979', 'muscle'],
+                    ['Volkswagen Gol GTS Turbo', 'HW Hot Hatches', '1991', 'hatch'],
+                    ['Ford Maverick Quadrijet', 'Muscle Mania', '1974', 'muscle'],
+                    ['Porsche 911 GT3 Cup Brasil', 'HW Race Day', '2022', 'super'],
+                    ['Troller T4 Off-Road', 'HW Off-Road', '2017', 'truck'],
+                    ['Fiat Uno Turbo i.e.', 'HW Hot Hatches', '1994', 'hatch'],
+                    ['Stock Car Cruze V8', 'HW Track Stars', '2021', 'jdm']
+                ],
+                spain: [
+                    ['SEAT León Cupra TCR', 'HW Race Day', '2019', 'hatch'],
+                    ['Hispano Suiza Carmen', 'HW Exotics', '2021', 'super'],
+                    ['GTA Spano V10', 'HW Exotics', '2015', 'super'],
+                    ['Cupra Born Electric', 'HW Green Speed', '2022', 'hatch'],
+                    ['SEAT Ibiza Kit Car WRC', 'HW Rally', '1997', 'hatch'],
+                    ['Cupra Formentor VZ5', 'HW Turbo', '2022', 'hatch'],
+                    ['Ferrari F2004 Montmeló', 'HW Race Day', '2004', 'super'],
+                    ['Renault R25 Alonso Edition', 'HW Race Day', '2005', 'super'],
+                    ['SEAT 1430 FU Rally', 'HW Retro Racers', '1973', 'jdm'],
+                    ['Cupra UrbanRebel Concept', 'HW Daredevils', '2023', 'hatch']
+                ],
+                monaco: [
+                    ['Ferrari SF-24 Montecarlo', 'HW Race Day', '2024', 'super'],
+                    ['McLaren MCL60 Monaco', 'HW Race Day', '2023', 'super'],
+                    ['Aston Martin DB12 Volante', 'HW Exotics', '2024', 'super'],
+                    ['Bugatti Mistral Roadster', 'HW Exotics', '2024', 'super'],
+                    ['Lamborghini Countach 5000 QV', 'HW Classics', '1985', 'super'],
+                    ['Porsche 911 GT3 RS Weissach', 'HW Exotics', '2023', 'super'],
+                    ['Pagani Utopia Coupe', 'HW Exotics', '2023', 'super'],
+                    ['Mercedes-AMG ONE', 'HW Exotics', '2022', 'super'],
+                    ['Ferrari 250 GTO', 'HW Legends', '1962', 'super'],
+                    ['Rolls-Royce Dawn Silver Bullet', 'HW Boulevard', '2020', 'muscle']
+                ],
+                china: [
+                    ['NIO EP9 Nürburgring', 'HW Green Speed', '2017', 'super'],
+                    ['BYD Yangwang U9 Supercar', 'HW Exotics', '2024', 'super'],
+                    ['Lynk & Co 03 Cyan Concept', 'HW Race Day', '2019', 'jdm'],
+                    ['Hongqi S9 Hypercar', 'HW Exotics', '2021', 'super'],
+                    ['XPeng P7 Wing Edition', 'HW Green Speed', '2022', 'jdm'],
+                    ['Zeekr 001 FR Quad-Motor', 'HW Green Speed', '2024', 'hatch'],
+                    ['Geely Emgrand TCR', 'HW Track Stars', '2020', 'jdm'],
+                    ['Tank 300 Cyber Off-Road', 'HW Off-Road', '2023', 'truck'],
+                    ['MG Cyberster Roadster', 'HW Roadsters', '2024', 'super'],
+                    ['Lotus Eletre R Hyper-SUV', 'HW Green Speed', '2023', 'truck']
+                ],
+                egypt: [
+                    ['Pharaoh’s Gold Baja Truck', 'Baja Blazers', '2020', 'truck'],
+                    ['Anubis Desert Buggy', 'HW Daredevils', '2019', 'truck'],
+                    ['Toyota Land Cruiser 70 Sahara', 'HW Off-Road', '1998', 'truck'],
+                    ['Scarab Twin-Turbo Sand Rail', 'Baja Blazers', '2021', 'truck'],
+                    ['Mercedes G500 4x4² Sphinx', 'HW Off-Road', '2018', 'truck'],
+                    ['Nissan Patrol Desert King', 'Baja Blazers', '2022', 'truck'],
+                    ['Porsche Cayenne Transsyberia', 'HW Rally', '2008', 'truck'],
+                    ['Hummer H1 Alpha Giza', 'HW Off-Road', '2006', 'truck'],
+                    ['Lamborghini LM002 Rambo', 'HW Hot Trucks', '1986', 'truck'],
+                    ['Bowler Wildcat 200', 'Baja Blazers', '2004', 'truck']
+                ],
+                iceland: [
+                    ['Arctic Trucks Hilux AT38', 'HW Off-Road', '2018', 'truck'],
+                    ['Formula Offroad Rock Bouncer', 'HW Daredevils', '2021', 'truck'],
+                    ['Land Rover Defender Arctic', 'HW Winter', '2016', 'truck'],
+                    ['Ford Bronco Glacier Crawler', 'HW Off-Road', '2022', 'truck'],
+                    ['Porsche 911 Safari Ice', 'HW Rally', '1978', 'super'],
+                    ['Jeep Wrangler 6x6 Volcano', 'HW Off-Road', '2020', 'truck'],
+                    ['Subaru Crosstrek Desert/Ice', 'Baja Blazers', '2019', 'hatch'],
+                    ['Rivian R1T Overland', 'HW Green Speed', '2023', 'truck'],
+                    ['Mercedes Unimog U1300L', 'HW Rescue', '1990', 'truck'],
+                    ['Polaris RZR Pro R Snow', 'HW Daredevils', '2023', 'truck']
+                ],
+                moon: [
+                    ['Lunar Roving Vehicle (Apollo)', 'HW Space', '1971', 'fantasy'],
+                    ['Mars Perseverance Rover', 'HW Space', '2021', 'fantasy'],
+                    ['Astro Funk Zero-G', 'HW Space', '2017', 'fantasy'],
+                    ['Rocket Box Orbital', 'HW Space', '2004', 'fantasy'],
+                    ['Starship Cyber Lander', 'HW Space', '2024', 'truck'],
+                    ['Cosmic Coupe Turbo', 'HW Space', '1970', 'fantasy'],
+                    ['Galaxy Express Racer', 'HW Space', '2019', 'super'],
+                    ['Meteoroid Crusher 6x6', 'HW Space', '2022', 'truck'],
+                    ['Hyperion Nebula Jet', 'HW Space', '2023', 'fantasy'],
+                    ['Solaris Gravity Jumper', 'HW Space', '2020', 'super']
+                ],
+                argentina: [
+                    ['Torino 380W Nürburgring', 'HW Classics', '1969', 'muscle'],
+                    ['Pagani Zonda Revolución', 'HW Exotics', '2013', 'super'],
+                    ['Ford Falcon TC Turismo Carretera', 'HW Race Day', '1973', 'muscle'],
+                    ['Chevrolet Chevy SS Coupé', 'Muscle Mania', '1971', 'muscle'],
+                    ['Toyota Hilux GR Sport Patagonia', 'Baja Blazers', '2023', 'truck'],
+                    ['Berta LR Tornado V8', 'HW Legends', '1970', 'super'],
+                    ['Renault Fuego GTA Max', 'HW Retro Racers', '1991', 'jdm'],
+                    ['Peugeot 504 Rally Patagonia', 'HW Rally', '1978', 'jdm'],
+                    ['Volkswagen Amarok V6 Extreme', 'HW Hot Trucks', '2021', 'truck'],
+                    ['Pagani Huayra Codalunga', 'HW Exotics', '2023', 'super']
+                ],
+                chile: [
+                    ['Extreme E Odyssey 21 Atacama', 'HW Green Speed', '2022', 'truck'],
+                    ['Mini John Cooper Works Buggy Dakar', 'Baja Blazers', '2020', 'truck'],
+                    ['Toyota Gazoo Hilux Overdrive', 'Baja Blazers', '2021', 'truck'],
+                    ['Subaru WRX STI Rally Chile', 'HW Rally', '2019', 'jdm'],
+                    ['Ford Raptor T1+ Atacama', 'HW Off-Road', '2024', 'truck'],
+                    ['Kamaz Master Desert Truck', 'HW Heavyweights', '2018', 'truck'],
+                    ['Porsche 953 Paris-Dakar', 'HW Rally', '1984', 'super'],
+                    ['Audi RS Q e-tron Desert', 'HW Green Speed', '2023', 'truck'],
+                    ['Mitsubishi Triton Rally Raid', 'Baja Blazers', '2022', 'truck'],
+                    ['Sand Ripper Copper Mine', 'HW Daredevils', '2017', 'truck']
+                ],
+                colombia: [
+                    ['Renault 4 Plus 25 Rally', 'HW Retro Racers', '1985', 'hatch'],
+                    ['Willys Jeep Yipao Quindío', 'HW Off-Road', '1952', 'truck'],
+                    ['Chevrolet Swift GTi Twin Cam', 'HW Hot Hatches', '1993', 'hatch'],
+                    ['Toyota Land Cruiser FJ40 Andes', 'HW Off-Road', '1978', 'truck'],
+                    ['Mazda 323 GTX Turbo', 'HW Rally', '1989', 'hatch'],
+                    ['Radical SR3 XX Tocancipá', 'Track Weapon', '2021', 'super'],
+                    ['Ford Bronco Café Edition', 'Baja Blazers', '2022', 'truck'],
+                    ['Chevrolet Camaro Z28 Cartagena', 'Muscle Mania', '1979', 'muscle'],
+                    ['Renault Clio RS Copa', 'HW Race Day', '2016', 'hatch'],
+                    ['Nissan Patrol Y60 Páramo', 'HW Off-Road', '1994', 'truck']
+                ],
+                india: [
+                    ['Mahindra Thar 4x4 Himalaya', 'HW Off-Road', '2022', 'truck'],
+                    ['Tata Sierra Turbo Concept', 'HW Retro Racers', '1996', 'truck'],
+                    ['Pininfarina Battista Hypercar', 'HW Exotics', '2022', 'super'],
+                    ['Hindustan Ambassador Rally', 'HW Classics', '1974', 'muscle'],
+                    ['Maruti Suzuki Swift Sport', 'HW Hot Hatches', '2019', 'hatch'],
+                    ['Force Gurkha Extreme 4x4', 'Baja Blazers', '2021', 'truck'],
+                    ['Red Bull RB7 Buddh Circuit', 'HW Race Day', '2011', 'super'],
+                    ['Tata Nexon EV Racer', 'HW Green Speed', '2023', 'hatch'],
+                    ['Jaguar C-X75 Concept', 'HW Exotics', '2015', 'super'],
+                    ['Mahindra Formula E Gen3', 'HW Green Speed', '2023', 'super']
+                ],
+                greece: [
+                    ['Chaos Ultracar 3000 HP', 'HW Exotics', '2023', 'super'],
+                    ['Ford Escort RS1800 Acropolis', 'HW Rally', '1977', 'jdm'],
+                    ['Lancia 037 Rally Greece', 'HW Rally', '1983', 'super'],
+                    ['Toyota Yaris GR Rally1', 'HW Rally', '2022', 'hatch'],
+                    ['Alfa Romeo Spider Duetto', 'HW Roadsters', '1967', 'jdm'],
+                    ['Korres Project 4 All-Terrain', 'Baja Blazers', '2014', 'truck'],
+                    ['Subaru Impreza WRC Acropolis', 'HW Rally', '2001', 'jdm'],
+                    ['Porsche 356 Speedster Aegean', 'HW Roadsters', '1956', 'super'],
+                    ['Peugeot 206 WRC', 'HW Rally', '2002', 'hatch'],
+                    ['Ferrari 360 Challenge Stradale', 'HW Exotics', '2003', 'super']
+                ],
+                southafrica: [
+                    ['BMW 325iS Evo II Shadowline', 'Euro Speed', '1991', 'jdm'],
+                    ['Ford Capri Perana V8', 'Muscle Mania', '1970', 'muscle'],
+                    ['Alfa Romeo GTV6 3.0', 'Euro Speed', '1984', 'jdm'],
+                    ['Toyota Hilux Dakar Gazoo', 'Baja Blazers', '2022', 'truck'],
+                    ['Volkswagen Citi Golf R-Line', 'HW Hot Hatches', '2006', 'hatch'],
+                    ['Mazda RX-7 Kyalami 9H', 'HW Race Day', '1981', 'jdm'],
+                    ['Land Rover Defender Safari', 'HW Off-Road', '2015', 'truck'],
+                    ['Porsche 956 Kyalami', 'HW Legends', '1983', 'super'],
+                    ['Ford Ranger Raptor Kalahari', 'Baja Blazers', '2023', 'truck'],
+                    ['Mercedes-AMG GT3 Kyalami', 'HW Race Day', '2020', 'super']
+                ],
+                singapore: [
+                    ['Vanda Electrics Dendrobium', 'HW Green Speed', '2019', 'super'],
+                    ['Ferrari SF90 Marina Bay', 'HW Race Day', '2023', 'super'],
+                    ['Mercedes-AMG W11 Night Race', 'HW Race Day', '2020', 'super'],
+                    ['McLaren 765LT Cyber Night', 'HW Exotics', '2021', 'super'],
+                    ['Nissan GT-R R35 Liberty Walk', 'HW Drift', '2020', 'jdm'],
+                    ['Porsche 911 GT2 RS Weissach', 'HW Exotics', '2018', 'super'],
+                    ['Lamborghini Huracán STO', 'HW Exotics', '2022', 'super'],
+                    ['Aston Martin AMR23 Night', 'HW Race Day', '2023', 'super'],
+                    ['Honda NSX-R Cyber Neon', 'HW J-Imports', '2002', 'super'],
+                    ['Lotus Emira First Edition', 'HW Exotics', '2023', 'super']
+                ],
+                atlantis: [
+                    ['Submariner Hydro Jet', 'HW Aqua', '2018', 'fantasy'],
+                    ['Manta Ray Deep Diver', 'HW Aqua', '2012', 'fantasy'],
+                    ['Piranha Terror', 'Street Beasts', '2015', 'fantasy'],
+                    ['Octopark Crawler', 'Street Beasts', '2019', 'fantasy'],
+                    ['Hammerhead Turbo', 'Street Beasts', '2016', 'fantasy'],
+                    ['Sea Breeze Wave Racer', 'HW Surf', '2014', 'fantasy'],
+                    ['Kraken Abyssal GT', 'HW Daredevils', '2022', 'super'],
+                    ['Trident Poseidon V12', 'HW Exotics', '2021', 'super'],
+                    ['Nautilus Sonar Cruiser', 'HW Space', '2020', 'fantasy'],
+                    ['Cyber Shark Bite', 'Street Beasts', '2023', 'fantasy']
+                ],
                 canada: [
                     ['Ford F-150 SVT Lightning', 'HW Hot Trucks', '1999', 'truck'],
                     ['Dodge Power Wagon Arctic', 'HW Winter', '2020', 'truck'],
@@ -1168,7 +1593,12 @@
                 'Factory Fresh',
                 'Speed Blur',
                 'Track Stars',
-                'Art Cars'
+                'Art Cars',
+                'Boulevard',
+                'Car Culture',
+                'Team Transport',
+                'Mainline First Edition',
+                'Collector Edition'
             ];
 
             const stunts = [
@@ -1195,20 +1625,24 @@
             const originKeys = Object.keys(extraByOrigin);
             const fullList = [...BASE_CATALOG];
 
-            // Generar exactamente 999 modelos adicionales (#0161 hasta #1159)
-            for (let i = 0; i < 999; i++) {
+            // Generar 44,840 modelos adicionales (#00161 hasta #45000: suma +15,000 carritos nuevos)
+            const totalExtras = 44840;
+            for (let i = 0; i < totalExtras; i++) {
                 const catalogNum = 161 + i;
                 const origin = originKeys[i % originKeys.length];
                 const pool = extraByOrigin[origin];
                 const template = pool[Math.floor(i / originKeys.length) % pool.length];
-                const edition = editions[Math.floor(i / (originKeys.length * pool.length)) % editions.length];
+                const cycle = Math.floor(i / (originKeys.length * pool.length));
+                const edition = editions[cycle % editions.length];
+                const seriesBatch = Math.floor(cycle / editions.length) + 1;
+                const suffix = seriesBatch > 1 ? ` • Serie ${seriesBatch}` : '';
                 const stunt = stunts[(i * 3) % stunts.length];
                 const colors = palette[(i * 5) % palette.length];
 
                 fullList.push({
-                    id: `hw-${String(catalogNum).padStart(4, '0')}`,
-                    number: `#${String(catalogNum).padStart(4, '0')}`,
-                    name: `${template[0]} [${edition}]`,
+                    id: `hw-${String(catalogNum).padStart(5, '0')}`,
+                    number: `#${String(catalogNum).padStart(5, '0')}`,
+                    name: `${template[0]} [${edition}${suffix}]`,
                     origin,
                     series: template[1],
                     year: template[2],
@@ -1269,7 +1703,12 @@
 
         function loadCatalogState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                // Migrar autos desbloqueados de versiones previas si existen
+                const raw = localStorage.getItem(STORAGE_KEY)
+                    || localStorage.getItem('hw_world_tour_encyclopedia_v8_30000')
+                    || localStorage.getItem('hw_world_tour_encyclopedia_v7_19990')
+                    || localStorage.getItem('hw_world_tour_encyclopedia_v6_13k')
+                    || localStorage.getItem('hw_world_tour_encyclopedia_v5');
                 if (!raw) {
                     catalogState = createDefaultCatalog();
                     saveCatalogState();
@@ -1296,7 +1735,17 @@
 
         function saveCatalogState() {
             try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogState));
+                // Guardar únicamente los vehículos desbloqueados para soportar 45,000 modelos sin saturar localStorage
+                const unlockedOnly = catalogState
+                    .filter(c => c.unlocked && c.carPhoto && c.basePhoto)
+                    .map(c => ({
+                        id: c.id,
+                        unlocked: true,
+                        carPhoto: c.carPhoto,
+                        basePhoto: c.basePhoto,
+                        unlockedAt: c.unlockedAt
+                    }));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(unlockedOnly));
             } catch (err) {
                 console.error('Error guardando estado:', err);
                 showToast('Almacenamiento lleno. Intenta fotos más ligeras.', 'warning');
@@ -1386,8 +1835,8 @@
             const badge = document.getElementById('hud-track-badge');
             const sub = document.getElementById('track-subtitle');
             if (trackId === 'all') {
-                badge.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-hw-track"></i> Mundo Completo Activo (1,159 Carros)`;
-                sub.textContent = 'Observa autos de los 16 mapas mundiales haciendo acrobacias simultáneas';
+                badge.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-hw-track"></i> Mundo Completo Activo (${catalogState.length.toLocaleString()} Carros)`;
+                sub.textContent = 'Observa autos de los 32 mapas mundiales haciendo acrobacias simultáneas';
             } else {
                 const theme = TRACK_THEMES[trackId];
                 badge.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 text-hw-fire"></i> ${escapeHtml(theme.label)}`;
@@ -1429,6 +1878,15 @@
             document.getElementById('search-input').value = '';
             selectTrack('all');
             setStatusTab('all');
+        }
+
+        let searchDebounceTimer = null;
+        function onSearchInput() {
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = setTimeout(() => {
+                currentPage = 1;
+                renderGarage();
+            }, 140);
         }
 
         function changeGaragePage(delta) {
@@ -1905,6 +2363,294 @@
                 ctx.closePath();
                 ctx.fill();
 
+            } else if (theme.scenery === 'peru_machupicchu') {
+                // Pico Huayna Picchu y terrazas incas de Machu Picchu
+                ctx.fillStyle = '#2B0F1E';
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                ctx.lineTo(w * 0.16, h * 0.34);
+                ctx.lineTo(w * 0.34, h * 0.56);
+                ctx.lineTo(w * 0.68, h * 0.18);
+                ctx.lineTo(w * 0.84, h * 0.48);
+                ctx.lineTo(w, h * 0.36);
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 2;
+                for (let step = 0; step < 4; step++) {
+                    const ty = h * (0.58 + step * 0.08);
+                    ctx.beginPath();
+                    ctx.moveTo(w * (0.36 - step * 0.03), ty);
+                    ctx.lineTo(w * (0.64 + step * 0.03), ty);
+                    ctx.stroke();
+                }
+
+            } else if (theme.scenery === 'brazil_rio') {
+                // Pan de Azúcar y Cristo Redentor iluminado
+                ctx.fillStyle = '#093622';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.54, h);
+                ctx.quadraticCurveTo(w * 0.72, h * 0.14, w * 0.90, h);
+                ctx.closePath();
+                ctx.fill();
+
+                const rx = w * 0.28;
+                ctx.fillStyle = '#0B3D27';
+                ctx.beginPath();
+                ctx.moveTo(rx - 70, h);
+                ctx.lineTo(rx, h * 0.36);
+                ctx.lineTo(rx + 70, h);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.strokeStyle = '#FACC15';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(rx, h * 0.36);
+                ctx.lineTo(rx, h * 0.22);
+                ctx.moveTo(rx - 14, h * 0.26);
+                ctx.lineTo(rx + 14, h * 0.26);
+                ctx.stroke();
+
+            } else if (theme.scenery === 'spain_sagrada') {
+                // Torres de la Sagrada Familia en Barcelona
+                const sx = w * 0.72;
+                ctx.fillStyle = '#3B1807';
+                [-28, -10, 10, 28].forEach((dx, idx) => {
+                    const topY = h * (idx === 1 || idx === 2 ? 0.16 : 0.24);
+                    ctx.beginPath();
+                    ctx.moveTo(sx + dx - 7, h);
+                    ctx.lineTo(sx + dx, topY);
+                    ctx.lineTo(sx + dx + 7, h);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+                ctx.strokeStyle = '#F59E0B';
+                ctx.lineWidth = 1.4;
+                ctx.strokeRect(sx - 34, h * 0.56, 68, h * 0.44);
+
+            } else if (theme.scenery === 'monaco_harbor') {
+                // Puerto de Montecarlo y yates de lujo
+                ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                ctx.fillRect(0, h * 0.76, w, h * 0.24);
+                [w * 0.24, w * 0.74].forEach(yx => {
+                    ctx.fillStyle = '#F8FAFC';
+                    ctx.beginPath();
+                    ctx.moveTo(yx - 32, h * 0.76);
+                    ctx.lineTo(yx + 36, h * 0.76);
+                    ctx.lineTo(yx + 24, h * 0.82);
+                    ctx.lineTo(yx - 24, h * 0.82);
+                    ctx.closePath();
+                    ctx.fill();
+                });
+
+            } else if (theme.scenery === 'china_wall') {
+                // Gran Muralla China y Torre Perla Oriental
+                ctx.strokeStyle = '#F43F5E';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(0, h * 0.68);
+                ctx.quadraticCurveTo(w * 0.35, h * 0.42, w * 0.65, h * 0.62);
+                ctx.stroke();
+
+                const px = w * 0.78;
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(px, h);
+                ctx.lineTo(px, h * 0.14);
+                ctx.stroke();
+                ctx.fillStyle = '#EC4899';
+                ctx.beginPath();
+                ctx.arc(px, h * 0.48, 12, 0, Math.PI * 2);
+                ctx.arc(px, h * 0.28, 7, 0, Math.PI * 2);
+                ctx.fill();
+
+            } else if (theme.scenery === 'egypt_giza') {
+                // Pirámides de Giza iluminadas
+                ctx.fillStyle = '#3D2907';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.14, h);
+                ctx.lineTo(w * 0.34, h * 0.24);
+                ctx.lineTo(w * 0.54, h);
+                ctx.moveTo(w * 0.46, h);
+                ctx.lineTo(w * 0.64, h * 0.34);
+                ctx.lineTo(w * 0.82, h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = '#EAB308';
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+
+            } else if (theme.scenery === 'iceland_volcano') {
+                // Volcán activo y glaciar ártico
+                ctx.fillStyle = '#1E293B';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.52, h);
+                ctx.lineTo(w * 0.70, h * 0.28);
+                ctx.lineTo(w * 0.76, h * 0.28);
+                ctx.lineTo(w * 0.94, h);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.fillStyle = '#FF5500';
+                ctx.beginPath();
+                ctx.arc(w * 0.73, h * 0.26, 14, Math.PI, 0);
+                ctx.fill();
+
+            } else if (theme.scenery === 'moon_base') {
+                // Planeta Tierra orbital y cráteres lunares
+                const earthGrad = ctx.createRadialGradient(w * 0.78, h * 0.26, 6, w * 0.78, h * 0.26, 36);
+                earthGrad.addColorStop(0, '#38BDF8');
+                earthGrad.addColorStop(0.6, '#1D4ED8');
+                earthGrad.addColorStop(1, 'rgba(56, 189, 248, 0.1)');
+                ctx.fillStyle = earthGrad;
+                ctx.beginPath();
+                ctx.arc(w * 0.78, h * 0.26, 36, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#1E293B';
+                ctx.fillRect(0, h * 0.84, w, h * 0.16);
+                ctx.strokeStyle = '#A855F7';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(w * 0.26, h * 0.88, 28, 7, 0, 0, Math.PI * 2);
+                ctx.ellipse(w * 0.68, h * 0.90, 36, 8, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+            } else if (theme.scenery === 'argentina_patagonia') {
+                // Glaciar Perito Moreno, picos Fitz Roy y Obelisco de Buenos Aires
+                ctx.fillStyle = '#0E2D52';
+                ctx.beginPath();
+                ctx.moveTo(0, h);
+                ctx.lineTo(w * 0.16, h * 0.26);
+                ctx.lineTo(w * 0.34, h * 0.56);
+                ctx.lineTo(w * 0.52, h * 0.20);
+                ctx.lineTo(w * 0.72, h * 0.62);
+                ctx.lineTo(w, h * 0.48);
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+
+                const ox = w * 0.80;
+                ctx.fillStyle = '#E2E8F0';
+                ctx.beginPath();
+                ctx.moveTo(ox - 10, h);
+                ctx.lineTo(ox - 6, h * 0.24);
+                ctx.lineTo(ox, h * 0.14);
+                ctx.lineTo(ox + 6, h * 0.24);
+                ctx.lineTo(ox + 10, h);
+                ctx.closePath();
+                ctx.fill();
+
+            } else if (theme.scenery === 'chile_atacama') {
+                // Torres del Paine y radiotelescopios del Desierto de Atacama
+                ctx.fillStyle = '#36111F';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.08, h);
+                ctx.lineTo(w * 0.20, h * 0.20);
+                ctx.lineTo(w * 0.28, h * 0.44);
+                ctx.lineTo(w * 0.36, h * 0.16);
+                ctx.lineTo(w * 0.46, h * 0.48);
+                ctx.lineTo(w * 0.56, h * 0.24);
+                ctx.lineTo(w * 0.68, h);
+                ctx.closePath();
+                ctx.fill();
+
+                const dx = w * 0.80;
+                ctx.strokeStyle = '#38BDF8';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(dx, h * 0.56, 20, Math.PI * 0.85, Math.PI * 1.95);
+                ctx.moveTo(dx, h * 0.62);
+                ctx.lineTo(dx, h);
+                ctx.stroke();
+
+            } else if (theme.scenery === 'colombia_cartagena') {
+                // Murallas de Cartagena de Indias y picos nevados
+                ctx.fillStyle = '#332507';
+                ctx.fillRect(w * 0.10, h * 0.62, w * 0.42, h * 0.38);
+                ctx.strokeStyle = '#FACC15';
+                ctx.lineWidth = 2;
+                ctx.strokeRect(w * 0.10, h * 0.62, w * 0.42, h * 0.38);
+
+                ctx.fillStyle = '#261C06';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.56, h);
+                ctx.lineTo(w * 0.78, h * 0.24);
+                ctx.lineTo(w, h);
+                ctx.closePath();
+                ctx.fill();
+
+            } else if (theme.scenery === 'india_tajmahal') {
+                // Taj Mahal y minaretes iluminados
+                const tx = w * 0.70;
+                ctx.fillStyle = 'rgba(248, 250, 252, 0.22)';
+                ctx.beginPath();
+                ctx.arc(tx, h * 0.48, 28, Math.PI, 0);
+                ctx.fillRect(tx - 38, h * 0.48, 76, h * 0.52);
+                ctx.fill();
+                [tx - 52, tx + 46].forEach(mx => {
+                    ctx.fillRect(mx, h * 0.34, 6, h * 0.66);
+                });
+
+            } else if (theme.scenery === 'greece_acropolis') {
+                // Partenón de Atenas sobre colina
+                const gx = w * 0.68;
+                ctx.strokeStyle = '#93C5FD';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(gx - 48, h * 0.46);
+                ctx.lineTo(gx, h * 0.30);
+                ctx.lineTo(gx + 48, h * 0.46);
+                ctx.closePath();
+                ctx.stroke();
+                for (let c = -36; c <= 36; c += 18) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx + c, h * 0.46);
+                    ctx.lineTo(gx + c, h * 0.78);
+                    ctx.stroke();
+                }
+
+            } else if (theme.scenery === 'southafrica_safari') {
+                // Table Mountain plana en Ciudad del Cabo
+                ctx.fillStyle = '#0B3623';
+                ctx.beginPath();
+                ctx.moveTo(w * 0.14, h);
+                ctx.lineTo(w * 0.26, h * 0.36);
+                ctx.lineTo(w * 0.74, h * 0.36);
+                ctx.lineTo(w * 0.88, h);
+                ctx.closePath();
+                ctx.fill();
+
+            } else if (theme.scenery === 'singapore_marinabay') {
+                // Marina Bay Sands (3 torres + plataforma aérea)
+                const sx = w * 0.72;
+                ctx.fillStyle = '#1B0E42';
+                [-26, 0, 26].forEach(dx => {
+                    ctx.fillRect(sx + dx - 8, h * 0.32, 16, h * 0.68);
+                });
+                ctx.strokeStyle = '#EC4899';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(sx - 44, h * 0.30);
+                ctx.quadraticCurveTo(sx, h * 0.24, sx + 44, h * 0.30);
+                ctx.stroke();
+
+            } else if (theme.scenery === 'atlantis_ocean') {
+                // Templo submarino y burbujas bioluminiscentes
+                ctx.strokeStyle = 'rgba(34, 211, 238, 0.35)';
+                ctx.lineWidth = 2;
+                for (let b = 0; b < 10; b++) {
+                    const bx = ((b * 89) % 100) / 100 * w;
+                    const by = h - ((timeSec * 35 + b * 42) % h);
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 4 + (b % 4) * 2, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
             } else if (theme.scenery === 'canada_rockies') {
                 ctx.fillStyle = '#132747';
                 ctx.beginPath();
@@ -2243,6 +2989,8 @@
             scannerStep = 1;
             tempCarPhoto = null;
             tempBasePhoto = null;
+            const quickSearch = document.getElementById('scanner-quick-search');
+            if (quickSearch) quickSearch.value = '';
 
             populateScannerCarDropdown();
             updateScannerStepUI();
@@ -2257,7 +3005,20 @@
 
         function populateScannerCarDropdown() {
             const select = document.getElementById('scanner-car-select');
-            select.innerHTML = catalogState.map(car => {
+            const quickInput = document.getElementById('scanner-quick-search');
+            const filterText = quickInput ? quickInput.value.trim().toLowerCase() : '';
+
+            // Filtrar y limitar a 250 opciones en el select para rendimiento instantáneo con 45,000 modelos
+            const selectedCar = catalogState.find(c => c.id === scannerCarId);
+            const matches = filterText
+                ? catalogState.filter(c => `${c.number} ${c.name} ${c.series}`.toLowerCase().includes(filterText)).slice(0, 250)
+                : catalogState.slice(0, 250);
+
+            if (selectedCar && !matches.some(c => c.id === selectedCar.id)) {
+                matches.unshift(selectedCar);
+            }
+
+            select.innerHTML = matches.map(car => {
                 const theme = TRACK_THEMES[car.origin];
                 const statusTag = car.unlocked ? '✅ DESBLOQUEADO' : '🔒 BLOQUEADO';
                 return `<option value="${car.id}" ${car.id === scannerCarId ? 'selected' : ''}>
@@ -2501,16 +3262,16 @@
             const lockedCount = total - unlockedCount;
             const percent = total > 0 ? Math.round((unlockedCount / total) * 100) : 0;
 
-            document.getElementById('kpi-total').textContent = total;
-            document.getElementById('kpi-unlocked').textContent = unlockedCount;
-            document.getElementById('kpi-locked').textContent = lockedCount;
+            document.getElementById('kpi-total').textContent = total.toLocaleString();
+            document.getElementById('kpi-unlocked').textContent = unlockedCount.toLocaleString();
+            document.getElementById('kpi-locked').textContent = lockedCount.toLocaleString();
             document.getElementById('kpi-percent').textContent = `${percent}%`;
             document.getElementById('kpi-progress-bar').style.width = `${percent}%`;
 
-            document.getElementById('header-progress-pill').textContent = `${unlockedCount}/${total} Desbloqueados`;
-            document.getElementById('tab-count-all').textContent = `(${total})`;
-            document.getElementById('tab-count-unlocked').textContent = `(${unlockedCount})`;
-            document.getElementById('tab-count-locked').textContent = `(${lockedCount})`;
+            document.getElementById('header-progress-pill').textContent = `${unlockedCount.toLocaleString()}/${total.toLocaleString()} Desbloqueados`;
+            document.getElementById('tab-count-all').textContent = `(${total.toLocaleString()})`;
+            document.getElementById('tab-count-unlocked').textContent = `(${unlockedCount.toLocaleString()})`;
+            document.getElementById('tab-count-locked').textContent = `(${lockedCount.toLocaleString()})`;
         }
 
         function renderGarage() {
