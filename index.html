@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hot Wheels Garage - Desbloqueo Instantáneo por Foto</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Rajdhani e Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        hw: {
+                            crimson: '#E11D48',
+                            orange: '#FF5500',
+                            amber: '#F59E0B',
+                            cyan: '#06B6D4',
+                            dark: '#090C12',
+                            card: '#111622',
+                            border: '#1E293B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fondo estilo pista/fibra de carbono oscuro */
+        body {
+            background-color: #090C12;
+            background-image:
+                radial-gradient(circle at 12% 18%, rgba(225, 29, 72, 0.11), transparent 30%),
+                radial-gradient(circle at 88% 22%, rgba(245, 158, 11, 0.09), transparent 30%),
+                radial-gradient(circle at 50% 85%, rgba(6, 182, 212, 0.08), transparent 35%),
+                linear-gradient(45deg, #0d121b 25%, transparent 25%),
+                linear-gradient(-45deg, #0d121b 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, #0d121b 75%),
+                linear-gradient(-45deg, transparent 75%, #0d121b 75%);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 16px 16px, 16px 16px, 16px 16px, 16px 16px;
+            background-position: 0 0, 0 0, 0 0, 0 0, 0 8px, 8px -8px, -8px 0;
+        }
+
+        .text-gradient-racing {
+            background: linear-gradient(135deg, #FF5500 0%, #E11D48 55%, #F59E0B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Patrón diagonal para tarjetas bloqueadas */
+        .locked-bay {
+            background-color: #0b0f17;
+            background-image: repeating-linear-gradient(
+                -45deg,
+                rgba(30, 41, 59, 0.28),
+                rgba(30, 41, 59, 0.28) 10px,
+                rgba(11, 15, 23, 0.65) 10px,
+                rgba(11, 15, 23, 0.65) 20px
+            );
+        }
+
+        /* Elevación y estados de tarjetas */
+        .car-card {
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+        }
+        .car-card.is-locked:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 14px 28px -10px rgba(225, 29, 72, 0.25);
+        }
+        .car-card.is-unlocked:hover {
+            transform: translateY(-4px);
+            border-color: rgba(6, 182, 212, 0.55);
+            box-shadow: 0 14px 28px -10px rgba(6, 182, 212, 0.22);
+        }
+
+        /* Animación de celebración inmediata al desbloquear */
+        @keyframes instantUnlockPop {
+            0% {
+                transform: scale(0.94);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.9);
+            }
+            45% {
+                transform: scale(1.035);
+                box-shadow: 0 0 36px 10px rgba(245, 158, 11, 0.55);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+            }
+        }
+        .unlock-celebrate {
+            animation: instantUnlockPop 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Animación de entrada de toast */
+        @keyframes toastSlideUp {
+            0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .toast-enter {
+            animation: toastSlideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Scrollbar sutil */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #090C12; }
+        ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E11D48; }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col antialiased selection:bg-hw-crimson selection:text-white">
+
+    <!-- Input de archivo oculto para desbloqueo rápido desde galería/archivos -->
+    <input type="file" id="instant-file-input" accept="image/*" class="hidden" onchange="handleInstantFileSelected(event)">
+
+    <!-- ===================================================================== -->
+    <!-- ENCABEZADO SUPERIOR                                                   -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-hw-dark/90 backdrop-blur-md border-b border-hw-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+            <!-- Marca -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-hw-orange via-hw-crimson to-amber-500 flex items-center justify-center shadow-lg shadow-rose-600/25 -skew-x-6 shrink-0">
+                    <i data-lucide="flame" class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white skew-x-6"></i>
+                </div>
+                <div class="truncate">
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-wider uppercase leading-none truncate">
+                            <span class="text-gradient-racing">HOT WHEELS</span> <span class="text-white">GARAGE</span>
+                        </h1>
+                        <span class="hidden md:inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            <i data-lucide="zap" class="w-3 h-3"></i> Foto = Desbloqueo
+                        </span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 truncate mt-0.5">Toma o elige la foto de tu carrito y se desbloquea al instante</p>
+                </div>
+            </div>
+
+            <!-- Acciones rápidas de encabezado -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="openResetModal()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-rose-950/50 text-slate-300 hover:text-rose-300 border border-hw-border hover:border-rose-500/40 font-semibold px-3 py-2 rounded-xl transition-all cursor-pointer text-xs sm:text-sm" title="Reiniciar progreso y volver a bloquear todo">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Reiniciar</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENIDO PRINCIPAL                                                   -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Tarjetas KPI -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <!-- Total Catálogo -->
+            <div class="bg-hw-card border border-hw-border rounded-2xl p-4 flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Catálogo</p>
+                    <p id="kpi-total" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">0</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Clásicos y leyendas</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-800/80 text-slate-300">
+                    <i data-lucide="car-front" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <!-- Desbloqueados (En Garaje) -->
+            <div class="bg-hw-card border border-emerald-500/25 rounded-2xl p-4 flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Desbloqueados</p>
+                    <p id="kpi-unlocked" class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-400 mt-1">0</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Listos en tu garaje</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
+                    <i data-lucide="unlock" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <!-- Bloqueados (Me Faltan) -->
+            <div class="bg-hw-card border border-amber-500/25 rounded-2xl p-4 flex items-start justify-between">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-wider text-hw-amber">Bloqueados</p>
+                    <p id="kpi-locked" class="font-display font-extrabold text-3xl sm:text-4xl text-hw-amber mt-1">0</p>
+                    <p class="text-[11px] text-slate-500 mt-1">Por encontrar y fotografiar</p>
+                </div>
+                <div class="p-2.5 rounded-xl bg-amber-500/10 text-hw-amber">
+                    <i data-lucide="lock" class="w-5 h-5"></i>
+                </div>
+            </div>
+
+            <!-- % Completado -->
+            <div class="bg-hw-card border border-hw-border rounded-2xl p-4 flex flex-col justify-between">
+                <div class="flex items-start justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-hw-cyan">% Completado</p>
+                        <p id="kpi-percent" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">0%</p>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-cyan-500/10 text-hw-cyan">
+                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                    </div>
+                </div>
+                <div class="mt-3">
+                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div id="kpi-progress-bar" class="h-full bg-gradient-to-r from-hw-crimson via-hw-amber to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Barra de Pestañas y Filtros -->
+        <section class="bg-hw-card border border-hw-border rounded-2xl p-4 space-y-4">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+                <!-- Pestañas -->
+                <div class="flex flex-wrap sm:flex-nowrap p-1 bg-hw-dark rounded-xl border border-hw-border gap-1">
+                    <button id="tab-all" onclick="setTab('all')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-crimson text-white shadow transition-all cursor-pointer whitespace-nowrap">
+                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(0)</span>
+                    </button>
+                    <button id="tab-unlocked" onclick="setTab('unlocked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        Desbloqueados (Mi Garaje) <span id="tab-count-unlocked" class="ml-1 opacity-85">(0)</span>
+                    </button>
+                    <button id="tab-locked" onclick="setTab('locked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+                        Bloqueados (Por Encontrar) <span id="tab-count-locked" class="ml-1 opacity-85">(0)</span>
+                    </button>
+                </div>
+
+                <!-- Buscador y Filtro de Serie -->
+                <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+                    <div class="relative flex-1 sm:w-64">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input
+                            type="text"
+                            id="search-input"
+                            oninput="renderAll()"
+                            placeholder="Buscar modelo, serie o año..."
+                            class="w-full bg-hw-dark border border-hw-border focus:border-hw-amber rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 outline-none transition-colors"
+                        >
+                    </div>
+
+                    <div class="relative sm:w-56">
+                        <select id="series-select" onchange="renderAll()" class="w-full bg-hw-dark border border-hw-border focus:border-hw-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none appearance-none cursor-pointer">
+                            <option value="all">Todas las Series</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cuadrícula del Garaje / Catálogo -->
+        <section>
+            <div id="cars-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                <!-- Tarjetas generadas dinámicamente -->
+            </div>
+
+            <!-- Estado vacío al filtrar -->
+            <div id="empty-filter-state" class="hidden bg-hw-card border border-hw-border border-dashed rounded-3xl p-10 text-center my-4">
+                <div class="w-14 h-14 rounded-2xl bg-slate-800/80 border border-hw-border flex items-center justify-center mx-auto mb-3 text-hw-amber">
+                    <i data-lucide="filter-x" class="w-7 h-7"></i>
+                </div>
+                <h3 id="empty-filter-title" class="font-display font-bold text-2xl uppercase text-white">No hay carritos en esta vista</h3>
+                <p id="empty-filter-desc" class="text-sm text-slate-400 max-w-md mx-auto mt-1.5 mb-5">
+                    Cambia el filtro o toma una foto a un carrito bloqueado para añadirlo a tu garaje.
+                </p>
+                <button onclick="resetFilters()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition-colors cursor-pointer">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    Ver todo el catálogo
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-hw-border bg-hw-dark/80 py-4 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <p>Hot Wheels Garage &bull; Desbloqueo inmediato por fotografía en un solo paso</p>
+            <p>Progreso guardado automáticamente en tu navegador</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CÁMARA PARA DESBLOQUEO INSTANTÁNEO                          -->
+    <!-- ===================================================================== -->
+    <div id="camera-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-hw-card border border-hw-border rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <!-- Cabecera -->
+            <div class="px-5 py-4 border-b border-hw-border flex items-center justify-between bg-slate-900/70">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2.5 h-6 rounded-full bg-gradient-to-b from-hw-orange to-hw-crimson shrink-0"></span>
+                    <div class="truncate">
+                        <p id="cam-car-series" class="text-[11px] font-bold uppercase tracking-wider text-hw-amber truncate">SERIE</p>
+                        <h3 id="cam-car-name" class="font-display font-extrabold text-xl uppercase text-white leading-tight truncate">Nombre del Carrito</h3>
+                    </div>
+                </div>
+                <button onclick="closeCameraModal()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Visor de Cámara -->
+            <div class="p-5 space-y-4">
+                <div class="relative w-full h-64 sm:h-72 bg-hw-dark border border-hw-border rounded-2xl overflow-hidden flex items-center justify-center">
+                    <video id="cam-video" class="w-full h-full object-cover" autoplay playsinline muted></video>
+
+                    <!-- Aviso si la cámara no está disponible o fue denegada -->
+                    <div id="cam-fallback-box" class="hidden text-center px-6 py-4 space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-hw-amber flex items-center justify-center mx-auto">
+                            <i data-lucide="camera-off" class="w-6 h-6"></i>
+                        </div>
+                        <p id="cam-error-text" class="text-xs sm:text-sm text-slate-300">
+                            No se pudo iniciar la cámara en vivo. Puedes elegir una foto de tu galería para desbloquearlo al instante.
+                        </p>
+                        <button type="button" onclick="triggerGalleryForCurrentCar()" class="inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-2.5 rounded-xl text-xs sm:text-sm transition-colors cursor-pointer">
+                            <i data-lucide="image" class="w-4 h-4 text-hw-cyan"></i>
+                            Elegir Foto y Desbloquear Ya
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Botones de acción instantánea -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button
+                        id="btn-capture-unlock"
+                        type="button"
+                        onclick="captureAndUnlockInstant()"
+                        class="flex items-center justify-center gap-2 bg-gradient-to-r from-hw-crimson via-hw-orange to-amber-500 hover:brightness-110 text-white font-display font-bold uppercase tracking-wider py-3 px-4 rounded-xl shadow-lg shadow-rose-600/30 transition-all active:scale-95 cursor-pointer text-base"
+                    >
+                        <i data-lucide="camera" class="w-5 h-5"></i>
+                        Capturar y Desbloquear
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="triggerGalleryForCurrentCar()"
+                        class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-hw-border text-slate-100 font-semibold py-3 px-4 rounded-xl transition-all cursor-pointer text-sm"
+                    >
+                        <i data-lucide="image" class="w-4 h-4 text-hw-cyan"></i>
+                        Desde Galería (Desbloquea Ya)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMACIÓN SEGURA PARA REINICIAR PROGRESO                -->
+    <!-- ===================================================================== -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-hw-card border border-hw-border rounded-3xl w-full max-w-md p-6 shadow-2xl space-y-5">
+            <div class="flex items-start gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-rose-500/15 border border-rose-500/30 flex items-center justify-center text-rose-400 shrink-0">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-xl uppercase text-white">¿Reiniciar todo el progreso?</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                        Se borrarán todas las fotos guardadas y los <span id="reset-count-label" class="text-white font-semibold">0</span> carritos desbloqueados volverán a quedar <span class="text-hw-amber font-semibold">bloqueados</span>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-3 pt-1">
+                <button onclick="closeResetModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors cursor-pointer">
+                    Cancelar
+                </button>
+                <button onclick="executeResetCatalog()" class="px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm shadow-lg shadow-rose-600/25 transition-colors cursor-pointer">
+                    Sí, bloquear todo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CONTENEDOR DE TOASTS DE DESBLOQUEO INSTANTÁNEO                      -->
+    <!-- ===================================================================== -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-[calc(100vw-2.5rem)] sm:w-auto pointer-events-none"></div>
+
+    <!-- Canvas oculto para compresión de imagen -->
+    <canvas id="compress-canvas" class="hidden"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA DE LA APLICACIÓN                                               -->
+    <!-- ===================================================================== -->
+    <script>
+        const STORAGE_KEY = 'hw_instant_unlock_garage_v1';
+
+        /**
+         * Catálogo curado de 28 modelos icónicos de Hot Wheels.
+         * Todos comienzan en estado bloqueado (unlocked: false, photo: null).
+         */
+        const INITIAL_CATALOG = [
+            { id: 'hw-001', number: '#001', name: 'Bone Shaker', series: 'HW Hot Trucks', year: '2006', edition: 'Mainline Classic', accent: '#FF5500' },
+            { id: 'hw-002', number: '#002', name: 'Twin Mill', series: 'HW Originals', year: '1969', edition: '50th Anniversary', accent: '#E11D48' },
+            { id: 'hw-003', number: '#003', name: "'67 Camaro", series: 'Muscle Mania', year: '1967', edition: 'Mainline', accent: '#F59E0B' },
+            { id: 'hw-004', number: '#004', name: 'Nissan Skyline GT-R (BNR34)', series: 'HW J-Imports', year: '1999', edition: 'Collector Edition', accent: '#06B6D4' },
+            { id: 'hw-005', number: '#005', name: "'94 Toyota Supra MK4", series: 'HW J-Imports', year: '1994', edition: 'Street Tuners', accent: '#FF5500' },
+            { id: 'hw-006', number: '#006', name: 'Lamborghini Countach LPI 800-4', series: 'HW Exotics', year: '2022', edition: 'Mainline', accent: '#F59E0B' },
+            { id: 'hw-007', number: '#007', name: 'Porsche 911 GT3', series: 'HW Turbo', year: '2021', edition: 'Mainline', accent: '#06B6D4' },
+            { id: 'hw-008', number: '#008', name: 'Batmobile (Arkham Knight)', series: 'Batman', year: '2015', edition: 'Screen Time', accent: '#94A3B8' },
+            { id: 'hw-009', number: '#009', name: 'DeLorean Time Machine', series: 'HW Screen Time', year: '1981', edition: 'Hover Mode', accent: '#38BDF8' },
+            { id: 'hw-010', number: '#010', name: 'Ford Mustang Shelby GT500', series: 'Muscle Mania', year: '2020', edition: 'Mainline', accent: '#E11D48' },
+            { id: 'hw-011', number: '#011', name: 'McLaren F1', series: 'HW Exotics', year: '1993', edition: 'Mainline', accent: '#FF5500' },
+            { id: 'hw-012', number: '#012', name: 'Bugatti Bolide', series: 'HW Exotics', year: '2020', edition: 'Mainline', accent: '#F59E0B' },
+            { id: 'hw-013', number: '#013', name: 'Roger Dodger', series: 'HW Originals', year: '1974', edition: 'Muscle Classic', accent: '#E11D48' },
+            { id: 'hw-014', number: '#014', name: 'Mod Rod', series: 'HW Art Cars', year: '2014', edition: 'Mainline', accent: '#A855F7' },
+            { id: 'hw-015', number: '#015', name: 'Mazda RX-7 (FD3S)', series: 'HW J-Imports', year: '1995', edition: 'Drift Series', accent: '#E11D48' },
+            { id: 'hw-016', number: '#016', name: 'Honda Civic Type R (FK8)', series: 'HW J-Imports', year: '2018', edition: 'Mainline', accent: '#06B6D4' },
+            { id: 'hw-017', number: '#017', name: 'Dodge Charger Daytona', series: 'Muscle Mania', year: '1969', edition: 'Aero Warrior', accent: '#FF5500' },
+            { id: 'hw-018', number: '#018', name: 'Chevrolet Corvette C8.R', series: 'HW Turbo', year: '2020', edition: 'Track Day', accent: '#FACC15' },
+            { id: 'hw-019', number: '#019', name: 'Audi R8 Spyder', series: 'HW Exotics', year: '2017', edition: 'Mainline', accent: '#E11D48' },
+            { id: 'hw-020', number: '#020', name: 'Ford GT40 Mk IV', series: 'HW Race Day', year: '1967', edition: 'Le Mans Legend', accent: '#3B82F6' },
+            { id: 'hw-021', number: '#021', name: 'Custom Volkswagen Beetle', series: 'HW Hot Trucks', year: '1963', edition: 'Baja Bug', accent: '#F59E0B' },
+            { id: 'hw-022', number: '#022', name: 'Deora II', series: 'HW Originals', year: '2000', edition: 'Surf & Turf', accent: '#06B6D4' },
+            { id: 'hw-023', number: '#023', name: 'Pagani Zonda R', series: 'HW Exotics', year: '2009', edition: 'Track Weapon', accent: '#E11D48' },
+            { id: 'hw-024', number: '#024', name: 'Koenigsegg Jesko', series: 'HW Exotics', year: '2020', edition: 'Hypercar', accent: '#F59E0B' },
+            { id: 'hw-025', number: '#025', name: 'Fast Fish', series: 'HW Art Cars', year: '2011', edition: 'Mainline', accent: '#10B981' },
+            { id: 'hw-026', number: '#026', name: 'Sharkruiser', series: 'HW Originals', year: '2010', edition: 'Shark Bite', accent: '#0EA5E9' },
+            { id: 'hw-027', number: '#027', name: "'70 Plymouth Barracuda", series: 'Muscle Mania', year: '1970', edition: 'Hemi Cuda', accent: '#FF5500' },
+            { id: 'hw-028', number: '#028', name: '16 Angels', series: 'HW Originals', year: '2014', edition: 'Custom Roadster', accent: '#EC4899' }
+        ];
+
+        // Estado de la aplicación en memoria
+        let catalogState = [];
+        let activeTab = 'all'; // 'all' | 'unlocked' | 'locked'
+        let pendingCarId = null;
+        let lastUnlockedCarId = null;
+        let cameraStream = null;
+
+        // =====================================================================
+        // INICIALIZACIÓN Y PERSISTENCIA
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            loadCatalogState();
+            populateSeriesFilter();
+            renderAll();
+            lucide.createIcons();
+        });
+
+        function createDefaultCatalog() {
+            return INITIAL_CATALOG.map(item => ({
+                ...item,
+                unlocked: false,
+                photo: null,
+                unlockedAt: null
+            }));
+        }
+
+        function loadCatalogState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    catalogState = createDefaultCatalog();
+                    saveCatalogState();
+                    return;
+                }
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed) || parsed.length === 0) {
+                    catalogState = createDefaultCatalog();
+                    saveCatalogState();
+                    return;
+                }
+                // Combinar con INITIAL_CATALOG para asegurar integridad de campos
+                const mapById = new Map(parsed.map(c => [c.id, c]));
+                catalogState = INITIAL_CATALOG.map(base => {
+                    const saved = mapById.get(base.id);
+                    return {
+                        ...base,
+                        unlocked: Boolean(saved && saved.unlocked && saved.photo),
+                        photo: saved && saved.unlocked ? saved.photo : null,
+                        unlockedAt: saved && saved.unlocked ? saved.unlockedAt : null
+                    };
+                });
+            } catch (err) {
+                console.error('Error al cargar catálogo:', err);
+                catalogState = createDefaultCatalog();
+            }
+        }
+
+        function saveCatalogState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(catalogState));
+            } catch (err) {
+                console.error('Error al guardar en localStorage:', err);
+                showToast('Aviso: espacio local lleno. Intenta tomar fotos más ligeras.', 'warning');
+            }
+        }
+
+        function populateSeriesFilter() {
+            const select = document.getElementById('series-select');
+            const currentVal = select.value;
+            const seriesList = [...new Set(catalogState.map(c => c.series))].sort();
+            select.innerHTML = '<option value="all">Todas las Series</option>' +
+                seriesList.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+            if ([...select.options].some(o => o.value === currentVal)) {
+                select.value = currentVal;
+            }
+        }
+
+        // =====================================================================
+        // FILTROS Y PESTAÑAS
+        // =====================================================================
+        function setTab(tab) {
+            activeTab = tab;
+            const tabs = {
+                all: document.getElementById('tab-all'),
+                unlocked: document.getElementById('tab-unlocked'),
+                locked: document.getElementById('tab-locked')
+            };
+
+            Object.entries(tabs).forEach(([key, el]) => {
+                if (key === tab) {
+                    el.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-crimson text-white shadow transition-all cursor-pointer whitespace-nowrap';
+                } else {
+                    el.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap';
+                }
+            });
+
+            renderAll();
+        }
+
+        function resetFilters() {
+            activeTab = 'all';
+            document.getElementById('search-input').value = '';
+            document.getElementById('series-select').value = 'all';
+            setTab('all');
+        }
+
+        function getFilteredCars() {
+            const query = document.getElementById('search-input').value.trim().toLowerCase();
+            const series = document.getElementById('series-select').value;
+
+            return catalogState.filter(car => {
+                if (activeTab === 'unlocked' && !car.unlocked) return false;
+                if (activeTab === 'locked' && car.unlocked) return false;
+                if (series !== 'all' && car.series !== series) return false;
+
+                if (query) {
+                    const haystack = `${car.name} ${car.series} ${car.year} ${car.edition} ${car.number}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+        }
+
+        // =====================================================================
+        // RENDERIZADO DE KPIs Y TARJETAS
+        // =====================================================================
+        function renderAll() {
+            updateKPIs();
+            renderGrid();
+            lucide.createIcons();
+        }
+
+        function updateKPIs() {
+            const total = catalogState.length;
+            const unlockedCount = catalogState.filter(c => c.unlocked).length;
+            const lockedCount = total - unlockedCount;
+            const percent = total > 0 ? Math.round((unlockedCount / total) * 100) : 0;
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-unlocked').textContent = unlockedCount;
+            document.getElementById('kpi-locked').textContent = lockedCount;
+            document.getElementById('kpi-percent').textContent = `${percent}%`;
+            document.getElementById('kpi-progress-bar').style.width = `${percent}%`;
+
+            document.getElementById('tab-count-all').textContent = `(${total})`;
+            document.getElementById('tab-count-unlocked').textContent = `(${unlockedCount})`;
+            document.getElementById('tab-count-locked').textContent = `(${lockedCount})`;
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('cars-grid');
+            const emptyState = document.getElementById('empty-filter-state');
+            const filtered = getFilteredCars();
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+
+                const titleEl = document.getElementById('empty-filter-title');
+                const descEl = document.getElementById('empty-filter-desc');
+                if (activeTab === 'unlocked') {
+                    titleEl.textContent = 'Aún no has desbloqueado carritos aquí';
+                    descEl.textContent = 'Toma o sube una foto de cualquier carrito bloqueado y aparecerá automáticamente en tu garaje.';
+                } else if (activeTab === 'locked') {
+                    titleEl.textContent = '¡Todos los carritos de este filtro están desbloqueados!';
+                    descEl.textContent = 'Has completado los modelos disponibles bajo este criterio.';
+                } else {
+                    titleEl.textContent = 'Sin coincidencias';
+                    descEl.textContent = 'Intenta buscar otro nombre de modelo, año o serie.';
+                }
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(car => car.unlocked ? renderUnlockedCard(car) : renderLockedCard(car)).join('');
+
+            // Limpiar animación tras reproducirse una vez
+            if (lastUnlockedCarId) {
+                setTimeout(() => {
+                    lastUnlockedCarId = null;
+                }, 1150);
+            }
+        }
+
+        function renderLockedCard(car) {
+            const celebrateClass = lastUnlockedCarId === car.id ? 'unlock-celebrate' : '';
+            return `
+                <article class="car-card is-locked ${celebrateClass} bg-hw-card border border-hw-border rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- Zona superior bloqueada con silueta y acceso directo a foto -->
+                        <div
+                            onclick="startInstantPhotoUnlock('${car.id}')"
+                            class="relative h-44 locked-bay border-b border-hw-border flex flex-col items-center justify-center p-4 cursor-pointer group select-none"
+                            title="Toca para tomar o elegir foto y desbloquear al instante"
+                        >
+                            <!-- Número y estado bloqueado -->
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-900/90 text-slate-300 border border-slate-700/80">
+                                    ${escapeHtml(car.number)}
+                                </span>
+                            </div>
+                            <span class="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-hw-amber border border-amber-500/35">
+                                <i data-lucide="lock" class="w-3 h-3"></i>
+                                Bloqueado
+                            </span>
+
+                            <!-- Silueta deportiva + candado central -->
+                            <div class="relative flex flex-col items-center justify-center mt-2">
+                                <svg class="w-28 h-14 text-slate-600/55 group-hover:text-amber-400/75 transition-colors" viewBox="0 0 120 56" fill="currentColor" aria-hidden="true">
+                                    <path d="M18 38h84c3 0 6-2 7-5l3-8c1-3-1-6-4-7l-24-4-16-11c-2-1.5-5-2-8-2H36c-3 0-6 1-8 3L12 24c-4 1-7 4-7 8v2c0 2 2 4 4 4h4a10 10 0 0 1 20 0h42a10 10 0 0 1 20 0h5"/>
+                                    <circle cx="25" cy="40" r="7" fill="#0b0f17" stroke="currentColor" stroke-width="3"/>
+                                    <circle cx="95" cy="40" r="7" fill="#0b0f17" stroke="currentColor" stroke-width="3"/>
+                                </svg>
+                                <span class="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-slate-400 group-hover:text-amber-300 transition-colors">
+                                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                                    Foto para desbloquear
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Información del modelo -->
+                        <div class="p-4 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: ${car.accent}">
+                                    ${escapeHtml(car.series)}
+                                </span>
+                                <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(car.year)}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-slate-100 leading-snug">
+                                ${escapeHtml(car.name)}
+                            </h3>
+                            <p class="text-xs text-slate-400">${escapeHtml(car.edition)}</p>
+                        </div>
+                    </div>
+
+                    <!-- Botones de desbloqueo en un solo paso -->
+                    <div class="px-4 pb-4 pt-1 flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="startInstantPhotoUnlock('${car.id}')"
+                            class="flex-1 inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-hw-crimson via-hw-orange to-amber-500 hover:brightness-110 text-white font-display font-bold uppercase tracking-wide py-2.5 px-3 rounded-xl shadow-md shadow-rose-900/30 transition-all active:scale-95 cursor-pointer text-sm"
+                        >
+                            <i data-lucide="camera" class="w-4 h-4"></i>
+                            Tomar Foto y Desbloquear
+                        </button>
+                        <button
+                            type="button"
+                            onclick="triggerGalleryForCar('${car.id}')"
+                            class="p-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-hw-border text-hw-cyan transition-colors cursor-pointer shrink-0"
+                            title="Elegir foto de galería y desbloquear al instante"
+                            aria-label="Elegir foto de galería para desbloquear ${escapeHtml(car.name)}"
+                        >
+                            <i data-lucide="image" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderUnlockedCard(car) {
+            const celebrateClass = lastUnlockedCarId === car.id ? 'unlock-celebrate' : '';
+            const formattedDate = car.unlockedAt ? formatShortDate(car.unlockedAt) : 'Hoy';
+
+            return `
+                <article class="car-card is-unlocked ${celebrateClass} bg-hw-card border border-emerald-500/30 rounded-2xl overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <!-- Fotografía real capturada por el usuario -->
+                        <div class="relative h-44 bg-slate-950 border-b border-hw-border overflow-hidden">
+                            <img
+                                src="${car.photo}"
+                                alt="${escapeHtml(car.name)}"
+                                class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/30 pointer-events-none"></div>
+
+                            <span class="absolute top-3 left-3 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-black/75 text-slate-200 border border-white/15 backdrop-blur-sm">
+                                ${escapeHtml(car.number)}
+                            </span>
+
+                            <span class="absolute top-3 right-3 inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500 text-slate-950 shadow">
+                                <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                                DESBLOQUEADO
+                            </span>
+
+                            <span class="absolute bottom-2.5 left-3 inline-flex items-center gap-1 text-[11px] text-slate-200/90 bg-black/60 px-2 py-0.5 rounded-md backdrop-blur-sm">
+                                <i data-lucide="calendar-check" class="w-3 h-3 text-emerald-400"></i>
+                                ${escapeHtml(formattedDate)}
+                            </span>
+                        </div>
+
+                        <!-- Datos del modelo -->
+                        <div class="p-4 space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider truncate" style="color: ${car.accent}">
+                                    ${escapeHtml(car.series)}
+                                </span>
+                                <span class="text-[11px] font-mono text-slate-400 shrink-0">${escapeHtml(car.year)}</span>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white leading-snug">
+                                ${escapeHtml(car.name)}
+                            </h3>
+                            <p class="text-xs text-slate-400">${escapeHtml(car.edition)}</p>
+                        </div>
+                    </div>
+
+                    <!-- Acciones en garaje: cambiar foto al instante o volver a bloquear -->
+                    <div class="px-4 pb-4 pt-1 flex items-center justify-between gap-2 border-t border-slate-800/70 mt-1">
+                        <button
+                            type="button"
+                            onclick="startInstantPhotoUnlock('${car.id}')"
+                            class="inline-flex items-center gap-1.5 text-xs font-semibold text-hw-cyan hover:text-cyan-300 bg-cyan-500/10 hover:bg-cyan-500/15 border border-cyan-500/25 px-3 py-2 rounded-xl transition-colors cursor-pointer"
+                        >
+                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                            Cambiar Foto
+                        </button>
+
+                        <button
+                            type="button"
+                            onclick="relockCar('${car.id}')"
+                            class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 px-2.5 py-2 rounded-xl transition-colors cursor-pointer"
+                            title="Volver a bloquear este carrito"
+                        >
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            Bloquear
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        // =====================================================================
+        // DESBLOQUEO INSTANTÁNEO CON CÁMARA O GALERÍA (1 SOLO PASO)
+        // =====================================================================
+        async function startInstantPhotoUnlock(carId) {
+            const car = catalogState.find(c => c.id === carId);
+            if (!car) return;
+
+            pendingCarId = carId;
+            document.getElementById('cam-car-series').textContent = car.series;
+            document.getElementById('cam-car-name').textContent = `${car.number} • ${car.name}`;
+
+            const modal = document.getElementById('camera-modal');
+            const video = document.getElementById('cam-video');
+            const fallbackBox = document.getElementById('cam-fallback-box');
+            const captureBtn = document.getElementById('btn-capture-unlock');
+
+            fallbackBox.classList.add('hidden');
+            video.classList.remove('hidden');
+            captureBtn.disabled = false;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+
+            stopCameraStream();
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                showCameraFallback('Tu navegador no permite cámara directa aquí. Usa el botón de Galería para desbloquearlo al instante.');
+                return;
+            }
+
+            try {
+                cameraStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: 'environment' } },
+                    audio: false
+                });
+                video.srcObject = cameraStream;
+                await video.play();
+            } catch (err) {
+                console.warn('Cámara no disponible o permiso pendiente:', err);
+                showCameraFallback('No se pudo activar la cámara en vivo. Selecciona una foto de tu galería para desbloquearlo al instante.');
+            }
+        }
+
+        function showCameraFallback(message) {
+            document.getElementById('cam-video').classList.add('hidden');
+            document.getElementById('cam-fallback-box').classList.remove('hidden');
+            document.getElementById('cam-error-text').textContent = message;
+            document.getElementById('btn-capture-unlock').disabled = true;
+            lucide.createIcons();
+        }
+
+        function stopCameraStream() {
+            if (cameraStream) {
+                cameraStream.getTracks().forEach(track => track.stop());
+                cameraStream = null;
+            }
+            const video = document.getElementById('cam-video');
+            if (video) {
+                video.srcObject = null;
+            }
+        }
+
+        function closeCameraModal() {
+            stopCameraStream();
+            const modal = document.getElementById('camera-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingCarId = null;
+        }
+
+        /**
+         * Captura el frame actual de la cámara y desbloquea inmediatamente
+         * sin pedir confirmación ni clic extra en "Guardar".
+         */
+        function captureAndUnlockInstant() {
+            if (!pendingCarId || !cameraStream) return;
+            const video = document.getElementById('cam-video');
+            if (!video.videoWidth || !video.videoHeight) return;
+
+            const canvas = document.getElementById('compress-canvas');
+            const compressedDataUrl = compressSourceToDataUrl(video, video.videoWidth, video.videoHeight, 800, 0.78);
+            const targetId = pendingCarId;
+
+            closeCameraModal();
+            unlockCarWithPhoto(targetId, compressedDataUrl);
+        }
+
+        function triggerGalleryForCar(carId) {
+            pendingCarId = carId;
+            const input = document.getElementById('instant-file-input');
+            input.value = '';
+            input.click();
+        }
+
+        function triggerGalleryForCurrentCar() {
+            if (!pendingCarId) return;
+            const targetId = pendingCarId;
+            closeCameraModal();
+            triggerGalleryForCar(targetId);
+        }
+
+        /**
+         * Al seleccionar una imagen desde galería/archivos, la comprime y
+         * desbloquea el carrito en el acto.
+         */
+        function handleInstantFileSelected(event) {
+            const file = event.target.files && event.target.files[0];
+            const targetId = pendingCarId;
+            pendingCarId = null;
+
+            if (!file || !targetId) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('Selecciona un archivo de imagen válido.', 'warning');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const compressed = compressSourceToDataUrl(img, img.naturalWidth, img.naturalHeight, 800, 0.78);
+                    unlockCarWithPhoto(targetId, compressed);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function compressSourceToDataUrl(source, srcW, srcH, maxSide, quality) {
+            const canvas = document.getElementById('compress-canvas');
+            let width = srcW;
+            let height = srcH;
+
+            if (width > maxSide || height > maxSide) {
+                if (width >= height) {
+                    height = Math.round((height * maxSide) / width);
+                    width = maxSide;
+                } else {
+                    width = Math.round((width * maxSide) / height);
+                    height = maxSide;
+                }
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(source, 0, 0, width, height);
+            return canvas.toDataURL('image/jpeg', quality);
+        }
+
+        /**
+         * Marca el carrito como desbloqueado, guarda su foto y persistencia,
+         * anima la tarjeta y muestra confirmación inmediata.
+         */
+        function unlockCarWithPhoto(carId, photoDataUrl) {
+            const idx = catalogState.findIndex(c => c.id === carId);
+            if (idx === -1) return;
+
+            const wasAlreadyUnlocked = catalogState[idx].unlocked;
+            catalogState[idx].unlocked = true;
+            catalogState[idx].photo = photoDataUrl;
+            catalogState[idx].unlockedAt = new Date().toISOString();
+
+            lastUnlockedCarId = carId;
+            saveCatalogState();
+            renderAll();
+
+            if (wasAlreadyUnlocked) {
+                showToast(`Foto actualizada para ${catalogState[idx].name}`, 'info');
+            } else {
+                showToast(`¡Desbloqueado! ${catalogState[idx].name} añadido a tu garaje`, 'success');
+            }
+        }
+
+        function relockCar(carId) {
+            const idx = catalogState.findIndex(c => c.id === carId);
+            if (idx === -1) return;
+
+            const name = catalogState[idx].name;
+            catalogState[idx].unlocked = false;
+            catalogState[idx].photo = null;
+            catalogState[idx].unlockedAt = null;
+
+            saveCatalogState();
+            renderAll();
+            showToast(`${name} volvió a quedar bloqueado`, 'info');
+        }
+
+        // =====================================================================
+        // REINICIO SEGURO DE PROGRESO
+        // =====================================================================
+        function openResetModal() {
+            const unlockedCount = catalogState.filter(c => c.unlocked).length;
+            document.getElementById('reset-count-label').textContent = unlockedCount;
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function executeResetCatalog() {
+            catalogState = createDefaultCatalog();
+            saveCatalogState();
+            closeResetModal();
+            renderAll();
+            showToast('Progreso reiniciado: todos los carritos están bloqueados de nuevo.', 'info');
+        }
+
+        // =====================================================================
+        // NOTIFICACIONES TOAST Y UTILIDADES
+        // =====================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            const styles = {
+                success: 'bg-slate-900/95 border-emerald-500/50 text-white',
+                info: 'bg-slate-900/95 border-cyan-500/40 text-slate-100',
+                warning: 'bg-slate-900/95 border-amber-500/50 text-amber-100'
+            };
+
+            const icons = {
+                success: '<i data-lucide="sparkles" class="w-5 h-5 text-emerald-400 shrink-0"></i>',
+                info: '<i data-lucide="info" class="w-5 h-5 text-cyan-400 shrink-0"></i>',
+                warning: '<i data-lucide="alert-circle" class="w-5 h-5 text-amber-400 shrink-0"></i>'
+            };
+
+            toast.className = `toast-enter pointer-events-auto border rounded-2xl px-4 py-3 shadow-2xl backdrop-blur-md flex items-center gap-3 text-xs sm:text-sm font-medium ${styles[type] || styles.success}`;
+            toast.innerHTML = `${icons[type] || icons.success}<span>${escapeHtml(message)}</span>`;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3000);
+        }
+
+        function formatShortDate(isoStr) {
+            try {
+                const d = new Date(isoStr);
+                return d.toLocaleDateString('es-ES', { day: '2-digit', month: 'short' });
+            } catch {
+                return 'Hoy';
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
