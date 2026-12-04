@@ -136,7 +136,7 @@
                             <span class="text-gradient-hw">HOT WHEELS</span> <span class="text-white">WORLD TOUR</span>
                         </h1>
                         <span id="header-progress-pill" class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800/90 text-hw-fire border border-hw-fire/30">
-                            0/64 Desbloqueados
+                            0/1159 Desbloqueados
                         </span>
                     </div>
                     <p class="text-[11px] text-slate-400 truncate mt-0.5">16 Mapas Mundiales &bull; 1,159 Carros Icónicos &bull; Escanea carro + base para desbloquear</p>
@@ -338,13 +338,13 @@
                 <!-- Pestañas de estado -->
                 <div class="flex flex-wrap sm:flex-nowrap p-1 bg-hw-navy rounded-xl border border-hw-border gap-1">
                     <button id="tab-all" onclick="setStatusTab('all')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer whitespace-nowrap">
-                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(24)</span>
+                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(1159)</span>
                     </button>
                     <button id="tab-unlocked" onclick="setStatusTab('unlocked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
                         Desbloqueados <span id="tab-count-unlocked" class="ml-1 opacity-85">(0)</span>
                     </button>
                     <button id="tab-locked" onclick="setStatusTab('locked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
-                        Bloqueados <span id="tab-count-locked" class="ml-1 opacity-85">(24)</span>
+                        Bloqueados <span id="tab-count-locked" class="ml-1 opacity-85">(1159)</span>
                     </button>
                 </div>
 
@@ -1374,7 +1374,6 @@
             selectedTrack = trackId;
             currentPage = 1;
 
-            // Actualizar botones de pista
             document.querySelectorAll('.track-tab').forEach(btn => {
                 const isSelected = btn.getAttribute('data-track') === trackId;
                 if (isSelected) {
@@ -1384,7 +1383,6 @@
                 }
             });
 
-            // Actualizar badge y subtítulo
             const badge = document.getElementById('hud-track-badge');
             const sub = document.getElementById('track-subtitle');
             if (trackId === 'all') {
@@ -1396,7 +1394,6 @@
                 sub.textContent = theme.desc;
             }
 
-            // Sincronizar filtro del garaje inferior
             document.getElementById('origin-filter').value = trackId;
             rebuildTrackAgents();
             renderGarage();
@@ -1459,7 +1456,6 @@
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
-            // Permitir tocar/hacer clic sobre un carro en la pista para escanearlo directamente
             canvas.addEventListener('click', (e) => {
                 const rect = canvas.getBoundingClientRect();
                 const clickX = e.clientX - rect.left;
@@ -1486,13 +1482,11 @@
                 ? catalogState
                 : catalogState.filter(c => c.origin === selectedTrack);
 
-            // Mostrar hasta 16 autos simultáneos en pista (priorizando los desbloqueados primero)
             const sortedForTrack = [...relevantCars].sort((a, b) => Number(b.unlocked) - Number(a.unlocked));
             const activeSlice = sortedForTrack.slice(0, 16);
 
-            // Asignar cada carro a un carril y fase de acrobacia continua
             trackAgents = activeSlice.map((car, index) => {
-                const lane = index % 2; // 0 = pista superior con looping, 1 = pista inferior con rampa y aro de fuego
+                const lane = index % 2;
                 const spacing = 1 / Math.max(1, Math.ceil(activeSlice.length / 2));
                 return {
                     carId: car.id,
@@ -1524,13 +1518,8 @@
             showToast('¡NITRO ACROBÁTICO ACTIVADO EN PISTA!', 'success');
         }
 
-        /**
-         * Calcula posición (x, y) y ángulo de rotación de un vehículo en la pista
-         * incluyendo el looping completo de 360° (carril 0) y el salto por aro de fuego con backflip (carril 1)
-         */
         function evaluateTrackPose(lane, t, w, h) {
             if (lane === 0) {
-                // PISTA SUPERIOR CON LOOPING 360°
                 const yBase = h * 0.44;
                 const loopCenterX = w * 0.52;
                 const loopRadius = Math.max(12, Math.min(w * 0.12, h * 0.21, 78));
@@ -1542,7 +1531,6 @@
                     const y = yBase + Math.sin(u * Math.PI * 2) * 5;
                     return { x, y, angle: 0, stuntActive: false };
                 } else if (t < 0.72) {
-                    // Giro completo 360 grados en el looping
                     const u = (t - 0.36) / 0.36;
                     const theta = Math.PI / 2 - u * Math.PI * 2;
                     const x = loopCenterX + Math.cos(theta) * loopRadius;
@@ -1556,7 +1544,6 @@
                     return { x, y, angle: 0, stuntActive: false };
                 }
             } else {
-                // PISTA INFERIOR CON RAMPA DE SALTO, ARO DE FUEGO Y VOLTERETA AÉREA (BACKFLIP)
                 const yBase = h * 0.80;
                 const rampStart = w * 0.28;
                 const jumpStart = w * 0.38;
@@ -1568,13 +1555,11 @@
                     const u = t / 0.28;
                     return { x: -50 + u * (rampStart + 50), y: yBase, angle: 0, stuntActive: false };
                 } else if (t < 0.38) {
-                    // Subida de rampa naranja
                     const u = (t - 0.28) / 0.10;
                     const x = rampStart + u * (jumpStart - rampStart);
                     const y = yBase - u * (jumpHeight * 0.42);
                     return { x, y, angle: -0.42, stuntActive: true };
                 } else if (t < 0.66) {
-                    // Vuelo parabólico atravesando el aro de fuego + giro acrobático 360° en el aire
                     const u = (t - 0.38) / 0.28;
                     const x = jumpStart + u * (jumpEnd - jumpStart);
                     const parabola = 4 * u * (1 - u);
@@ -1582,7 +1567,6 @@
                     const airFlipAngle = -0.35 - u * Math.PI * 2;
                     return { x, y, angle: airFlipAngle, stuntActive: true };
                 } else if (t < 0.76) {
-                    // Rampa de aterrizaje
                     const u = (t - 0.66) / 0.10;
                     const x = jumpEnd + u * (landEnd - jumpEnd);
                     const y = (yBase - jumpHeight * 0.42) + u * (jumpHeight * 0.42);
@@ -1613,7 +1597,6 @@
             const speedMultiplier = boostWaveTimer > 0 ? 1.85 : 1.0;
             const carLookup = new Map(catalogState.map(c => [c.id, c]));
 
-            // Actualizar y dibujar cada auto en pista
             trackAgents.forEach(ag => {
                 const car = carLookup.get(ag.carId);
                 if (!car) return;
@@ -1625,7 +1608,6 @@
                 ag.screenX = pose.x;
                 ag.screenY = pose.y;
 
-                // Generar partículas de escape (llamas si está desbloqueado, chispas neón si está bloqueado)
                 if (Math.random() < (car.unlocked ? 0.65 : 0.3)) {
                     const backX = pose.x - Math.cos(pose.angle) * 22;
                     const backY = pose.y - Math.sin(pose.angle) * 22;
@@ -1652,14 +1634,12 @@
         function drawTrackScenery(ctx, w, h, timeSec) {
             const theme = selectedTrack === 'all' ? TRACK_THEMES.fantasy : TRACK_THEMES[selectedTrack];
 
-            // Cielo degradado temático
             const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
             skyGrad.addColorStop(0, theme.skyTop);
             skyGrad.addColorStop(1, theme.skyBottom);
             ctx.fillStyle = skyGrad;
             ctx.fillRect(0, 0, w, h);
 
-            // Estrellas / partículas atmosféricas sutiles en todos los cielos
             ctx.save();
             for (let s = 0; s < 26; s++) {
                 const sx = ((s * 97) % 100) / 100 * w;
@@ -1670,13 +1650,11 @@
             }
 
             if (theme.scenery === 'japan_fuji') {
-                // 🇯🇵 JAPÓN: Monte Fuji nevado, sol carmesí, portal Torii y rascacielos de Tokio
                 ctx.fillStyle = 'rgba(225, 29, 72, 0.28)';
                 ctx.beginPath();
                 ctx.arc(w * 0.72, h * 0.34, Math.min(w, h) * 0.16, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Silueta Monte Fuji
                 ctx.fillStyle = '#0F1A3A';
                 ctx.beginPath();
                 ctx.moveTo(w * 0.44, h);
@@ -1686,7 +1664,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Cumbre nevada Fuji
                 ctx.fillStyle = '#E2E8F0';
                 ctx.beginPath();
                 ctx.moveTo(w * 0.68, h * 0.24);
@@ -1698,7 +1675,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Rascacielos neón izquierda y Portal Torii rojo
                 for (let i = 0; i < 6; i++) {
                     const bx = i * (w * 0.075);
                     const bh = h * (0.34 + (i % 3) * 0.11);
@@ -1709,7 +1685,6 @@
                     ctx.strokeRect(bx, h - bh, w * 0.062, bh);
                 }
 
-                // Portal Torii tradicional
                 const tx = w * 0.50;
                 ctx.fillStyle = '#DC2626';
                 ctx.fillRect(tx - 24, h * 0.55, 6, h * 0.45);
@@ -1718,13 +1693,11 @@
                 ctx.fillRect(tx - 28, h * 0.62, 56, 5);
 
             } else if (theme.scenery === 'usa_monument') {
-                // 🇺🇸 EE.UU.: Monument Valley, sol del desierto y cartel Route 66
                 ctx.fillStyle = 'rgba(255, 138, 0, 0.26)';
                 ctx.beginPath();
                 ctx.arc(w * 0.24, h * 0.30, Math.min(w, h) * 0.15, 0, Math.PI * 2);
                 ctx.fill();
 
-                // Mesetas icónicas de Monument Valley
                 ctx.fillStyle = '#3B1408';
                 ctx.beginPath();
                 ctx.moveTo(0, h);
@@ -1743,7 +1716,6 @@
                 ctx.fill();
 
             } else if (theme.scenery === 'italy_colosseum') {
-                // 🇮🇹 ITALIA: Coliseo Romano de arcos iluminados y cipreses
                 const cx = w * 0.68;
                 const cw = w * 0.28;
                 const ch = h * 0.44;
@@ -1763,7 +1735,6 @@
                         ctx.stroke();
                     }
                 }
-                // Cipreses toscanos
                 ctx.fillStyle = '#1F0C16';
                 [w * 0.12, w * 0.20, w * 0.32].forEach((px, idx) => {
                     ctx.beginPath();
@@ -1772,7 +1743,6 @@
                 });
 
             } else if (theme.scenery === 'germany_castle') {
-                // 🇩🇪 ALEMANIA: Alpes nevados y Castillo de Neuschwanstein
                 ctx.fillStyle = '#0F2142';
                 ctx.beginPath();
                 ctx.moveTo(0, h);
@@ -1784,7 +1754,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Castillo con torres puntiagudas
                 const kx = w * 0.72;
                 ctx.fillStyle = '#1E3A6E';
                 ctx.fillRect(kx, h * 0.34, 54, 42);
@@ -1799,7 +1768,6 @@
                 ctx.fill();
 
             } else if (theme.scenery === 'uk_london') {
-                // 🇬🇧 REINO UNIDO: Big Ben, London Eye y horizonte del Támesis
                 const eyeX = w * 0.74;
                 const eyeY = h * 0.52;
                 const eyeR = Math.min(w, h) * 0.20;
@@ -1809,7 +1777,6 @@
                 ctx.arc(eyeX, eyeY, eyeR, 0, Math.PI * 2);
                 ctx.stroke();
 
-                // Torre del Big Ben
                 const bx = w * 0.22;
                 ctx.fillStyle = '#0F1E3D';
                 ctx.fillRect(bx, h * 0.26, 28, h * 0.74);
@@ -1819,7 +1786,6 @@
                 ctx.fill();
 
             } else if (theme.scenery === 'france_eiffel') {
-                // 🇫🇷 FRANCIA: Torre Eiffel iluminada en París
                 const ex = w * 0.74;
                 ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
                 ctx.lineWidth = 2.5;
@@ -1835,7 +1801,6 @@
                 ctx.stroke();
 
             } else if (theme.scenery === 'sweden_aurora') {
-                // 🇸🇪 SUECIA: Ondas de Aurora Boreal y montañas árticas
                 const auroraGrad = ctx.createLinearGradient(0, h * 0.10, w, h * 0.42);
                 auroraGrad.addColorStop(0, 'rgba(16, 185, 129, 0.05)');
                 auroraGrad.addColorStop(0.5, 'rgba(52, 211, 153, 0.32)');
@@ -1850,7 +1815,6 @@
                 ctx.fill();
 
             } else if (theme.scenery === 'korea_seoul') {
-                // 🇰🇷 COREA DEL SUR: N Seoul Tower y rascacielos ciberpunk
                 const sx = w * 0.76;
                 ctx.fillStyle = '#1B0B36';
                 ctx.beginPath();
@@ -1870,7 +1834,6 @@
                 ctx.fillRect(sx - 14, h * 0.32, 28, 10);
 
             } else if (theme.scenery === 'australia_sydney') {
-                // 🇦🇺 AUSTRALIA: Roca Roja Uluru y velas de la Ópera de Sídney
                 ctx.fillStyle = '#7C2D12';
                 ctx.beginPath();
                 ctx.moveTo(w * 0.06, h);
@@ -1880,7 +1843,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Velas de la Ópera de Sídney
                 ctx.fillStyle = 'rgba(248, 250, 252, 0.24)';
                 [0, 24, 48].forEach((offset, idx) => {
                     ctx.beginPath();
@@ -1890,7 +1852,6 @@
                 });
 
             } else if (theme.scenery === 'uae_dubai') {
-                // 🇦🇪 DUBÁI: Aguja del Burj Khalifa y dunas doradas
                 const bx = w * 0.75;
                 ctx.fillStyle = '#3D2706';
                 ctx.beginPath();
@@ -1908,7 +1869,6 @@
                 ctx.stroke();
 
             } else if (theme.scenery === 'mexico_pyramids') {
-                // 🇲🇽 MÉXICO: Pirámide del Sol de Teotihuacán y cactus saguaro
                 ctx.fillStyle = '#0D3327';
                 ctx.beginPath();
                 ctx.moveTo(w * 0.14, h);
@@ -1918,7 +1878,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Cactus saguaro a la derecha
                 const cx = w * 0.84;
                 ctx.strokeStyle = '#10B981';
                 ctx.lineWidth = 5;
@@ -1934,7 +1893,6 @@
                 ctx.stroke();
 
             } else if (theme.scenery === 'latam_andes') {
-                // 🌎 SUDAMÉRICA: Cordillera de los Andes y silueta de Machu Picchu
                 ctx.fillStyle = '#0B332E';
                 ctx.beginPath();
                 ctx.moveTo(0, h);
@@ -1948,7 +1906,6 @@
                 ctx.fill();
 
             } else if (theme.scenery === 'canada_rockies') {
-                // 🇨🇦 CANADÁ: Montañas Rocosas nevadas y Torre CN
                 ctx.fillStyle = '#132747';
                 ctx.beginPath();
                 ctx.moveTo(0, h);
@@ -1960,7 +1917,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Torre CN
                 const tx = w * 0.72;
                 ctx.strokeStyle = '#F43F5E';
                 ctx.lineWidth = 3;
@@ -1972,7 +1928,6 @@
                 ctx.fillRect(tx - 16, h * 0.30, 32, 7);
 
             } else if (theme.scenery === 'sth_vault') {
-                // 🏆 SUPER TREASURE HUNTS: Rayos dorados Spectraflame
                 for (let r = 0; r < 8; r++) {
                     const rx = (r + 0.5) * (w / 8);
                     ctx.strokeStyle = 'rgba(250, 204, 21, 0.18)';
@@ -1984,7 +1939,6 @@
                 }
 
             } else if (theme.scenery === 'pop_hollywood') {
-                // 🎬 HOLLYWOOD: Colinas con reflectores de estreno de cine
                 ctx.fillStyle = '#1D0938';
                 ctx.beginPath();
                 ctx.moveTo(0, h);
@@ -1993,7 +1947,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Reflectores cruzados
                 ctx.fillStyle = 'rgba(168, 85, 247, 0.16)';
                 ctx.beginPath();
                 ctx.moveTo(w * 0.25, h);
@@ -2010,7 +1963,6 @@
                 ctx.fill();
 
             } else {
-                // 🔥 FANTASÍA: Hot Wheels City Stunt Arena
                 ctx.strokeStyle = 'rgba(255, 85, 0, 0.12)';
                 ctx.lineWidth = 1;
                 for (let gx = 0; gx < w; gx += 46) {
@@ -2034,15 +1986,11 @@
             ctx.lineCap = 'round';
             ctx.lineJoin = 'round';
 
-            // -----------------------------------------------------------------
-            // PISTA 1 (SUPERIOR): PISTA NARANJA CON LOOPING DE 360°
-            // -----------------------------------------------------------------
             const yTop = h * 0.44;
             const loopX = w * 0.52;
             const loopR = Math.max(12, Math.min(w * 0.12, h * 0.21, 78));
             const loopY = yTop - loopR;
 
-            // Soportes azules icónicos de pista Hot Wheels
             ctx.strokeStyle = 'rgba(37, 99, 235, 0.45)';
             ctx.lineWidth = 4;
             [w * 0.18, loopX, w * 0.84].forEach(sx => {
@@ -2052,7 +2000,6 @@
                 ctx.stroke();
             });
 
-            // Riel naranja base superior
             ctx.strokeStyle = '#FF5500';
             ctx.lineWidth = 9;
             ctx.beginPath();
@@ -2060,7 +2007,6 @@
             ctx.lineTo(w, yTop);
             ctx.stroke();
 
-            // Borde amarillo de velocidad superior
             ctx.strokeStyle = '#FFB800';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -2068,7 +2014,6 @@
             ctx.lineTo(w, yTop - 3);
             ctx.stroke();
 
-            // Looping completo de 360 grados
             ctx.strokeStyle = '#FF5500';
             ctx.lineWidth = 10;
             ctx.beginPath();
@@ -2081,9 +2026,6 @@
             ctx.arc(loopX, loopY, Math.max(1, loopR - 3), 0, Math.PI * 2);
             ctx.stroke();
 
-            // -----------------------------------------------------------------
-            // PISTA 2 (INFERIOR): RAMPA DE SALTO + ARO DE FUEGO + ATERRIZAJE
-            // -----------------------------------------------------------------
             const yBot = h * 0.80;
             const rampStart = w * 0.28;
             const jumpStart = w * 0.38;
@@ -2091,7 +2033,6 @@
             const landEnd = w * 0.76;
             const jumpH = Math.max(16, Math.min(h * 0.26, 98));
 
-            // Tramo izquierdo y rampa de lanzamiento
             ctx.strokeStyle = '#FF5500';
             ctx.lineWidth = 9;
             ctx.beginPath();
@@ -2100,14 +2041,12 @@
             ctx.lineTo(jumpStart, yBot - jumpH * 0.42);
             ctx.stroke();
 
-            // Rampa de recepción y tramo derecho
             ctx.beginPath();
             ctx.moveTo(jumpEnd, yBot - jumpH * 0.42);
             ctx.lineTo(landEnd, yBot);
             ctx.lineTo(w, yBot);
             ctx.stroke();
 
-            // Líneas amarillas guía de pista inferior
             ctx.strokeStyle = '#FFB800';
             ctx.lineWidth = 2;
             ctx.beginPath();
@@ -2119,7 +2058,6 @@
             ctx.lineTo(w, yBot - 3);
             ctx.stroke();
 
-            // Aro de Fuego central en el salto
             const ringX = (jumpStart + jumpEnd) / 2;
             const ringY = (yBot - jumpH * 0.42) - (jumpH * 0.56);
             const ringR = Math.max(8, Math.min(34, h * 0.09));
@@ -2140,16 +2078,10 @@
             ctx.restore();
         }
 
-        /**
-         * Dibuja cada carro en la pista:
-         * - BLOQUEADO: Silueta oscura/neón misteriosa con ícono de candado flotante y nombre.
-         * - DESBLOQUEADO: Carro a todo color vibrante con faros encendidos y estela deportiva.
-         */
         function drawCarOnTrack(ctx, car, x, y, angle, stuntActive) {
             ctx.save();
             ctx.translate(x, y - 10);
 
-            // Etiqueta flotante encima del carro (Candado si está bloqueado, Estrella si está desbloqueado)
             ctx.save();
             const labelText = car.unlocked ? `${car.number} ${car.name.split(' ')[0]}` : `🔒 ${car.name.split(' ')[0]}`;
             ctx.font = '700 10px Rajdhani, sans-serif';
@@ -2168,11 +2100,9 @@
             ctx.fillText(labelText, 0, -25);
             ctx.restore();
 
-            // Rotar carro según pendiente, looping 360° o voltereta aérea
             ctx.rotate(angle);
 
             if (!car.unlocked) {
-                // CARRO BLOQUEADO: Silueta oscura con contorno neón
                 ctx.fillStyle = '#090D16';
                 ctx.strokeStyle = '#38BDF8';
                 ctx.lineWidth = 1.8;
@@ -2180,7 +2110,6 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Ruedas en silueta
                 ctx.fillStyle = '#0F172A';
                 ctx.strokeStyle = '#FFB800';
                 ctx.lineWidth = 1.5;
@@ -2191,7 +2120,6 @@
                     ctx.stroke();
                 });
             } else {
-                // CARRO DESBLOQUEADO: Color vibrante, franja deportiva, faros y llamas
                 ctx.fillStyle = car.bodyColor;
                 ctx.strokeStyle = '#FFFFFF';
                 ctx.lineWidth = 1.2;
@@ -2199,11 +2127,9 @@
                 ctx.fill();
                 ctx.stroke();
 
-                // Franja racing
                 ctx.fillStyle = car.stripeColor;
                 ctx.fillRect(-14, -2, 26, 3);
 
-                // Parabrisas brillante
                 ctx.fillStyle = '#BAE6FD';
                 ctx.beginPath();
                 ctx.moveTo(-4, -8);
@@ -2213,7 +2139,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Haz de luz de faro delantero
                 const beamGrad = ctx.createLinearGradient(20, 0, 48, 0);
                 beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.75)');
                 beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
@@ -2225,7 +2150,6 @@
                 ctx.closePath();
                 ctx.fill();
 
-                // Ruedas deportivas con rin naranja/dorado
                 [-12, 12].forEach(wx => {
                     ctx.fillStyle = '#090D16';
                     ctx.beginPath();
@@ -2254,7 +2178,6 @@
                 ctx.lineTo(22, -3);
                 ctx.lineTo(22, 5);
             } else {
-                // Perfil aerodinámico supercar / JDM
                 ctx.moveTo(-22, 5);
                 ctx.lineTo(-20, -4);
                 ctx.lineTo(-15, -9);
@@ -2308,7 +2231,6 @@
         // ESCÁNER DE 2 PASOS OBLIGATORIOS (FOTO DEL CARRO + PARTE BAJA / CHASIS)
         // =====================================================================
         async function openScannerModal(preselectedCarId) {
-            // Determinar el carro objetivo (si viene null desde el botón superior derecho, sugerir el primer bloqueado)
             const lockedCars = catalogState.filter(c => !c.unlocked);
             if (preselectedCarId) {
                 scannerCarId = preselectedCarId;
@@ -2318,7 +2240,6 @@
                 scannerCarId = catalogState[0].id;
             }
 
-            // Reiniciar estado de captura en 2 pasos
             scannerStep = 1;
             tempCarPhoto = null;
             tempBasePhoto = null;
@@ -2492,10 +2413,6 @@
             reader.readAsDataURL(file);
         }
 
-        /**
-         * Procesa automáticamente la foto del Paso 1 (Carro) y avanza al Paso 2 (Parte Baja).
-         * Al completar el Paso 2, desbloquea el carrito al instante sin botones adicionales.
-         */
         function processCapturedStepPhoto(photoDataUrl) {
             if (scannerStep === 1) {
                 tempCarPhoto = photoDataUrl;
@@ -2625,7 +2542,6 @@
 
             emptyState.classList.add('hidden');
 
-            // Paginación fluida para manejar los 1,159 modelos sin ralentizar el DOM
             const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
             if (currentPage > totalPages) currentPage = totalPages;
 
