@@ -109,13 +109,22 @@
             height: 100%;
         }
 
+        /* Carrusel táctil fluido en móviles sin barras gruesas */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #060A14; }
         ::-webkit-scrollbar-thumb { background: #1E293B; border-radius: 9999px; }
         ::-webkit-scrollbar-thumb:hover { background: #FF5500; }
     </style>
 </head>
-<body class="text-slate-100 min-h-screen flex flex-col antialiased selection:bg-hw-track selection:text-white">
+<body class="text-slate-100 min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-hw-track selection:text-white">
 
     <!-- Input oculto para subir foto desde galería en Paso 1 o Paso 2 -->
     <input type="file" id="scanner-file-input" accept="image/*" class="hidden" onchange="handleScannerFileSelected(event)">
@@ -123,32 +132,32 @@
     <!-- ===================================================================== -->
     <!-- ENCABEZADO SUPERIOR CON BOTÓN DE ESCANEO (ARRIBA + BASE) EN ESQUINA   -->
     <!-- ===================================================================== -->
-    <header class="sticky top-0 z-40 bg-hw-navy/92 backdrop-blur-md border-b border-hw-border">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
+    <header class="sticky top-0 z-40 bg-hw-navy/95 backdrop-blur-md border-b border-hw-border">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:h-18 flex items-center justify-between gap-2 sm:gap-4">
             <!-- Identidad -->
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-hw-track via-hw-crimson to-hw-fire flex items-center justify-center shadow-lg shadow-orange-600/30 -skew-x-6 shrink-0">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-hw-track via-hw-crimson to-hw-fire flex items-center justify-center shadow-lg shadow-orange-600/30 -skew-x-6 shrink-0">
                     <i data-lucide="flame" class="w-5 h-5 sm:w-6 sm:h-6 text-white fill-white skew-x-6"></i>
                 </div>
-                <div class="truncate">
-                    <div class="flex items-center gap-2">
-                        <h1 class="font-display font-extrabold text-lg sm:text-2xl tracking-wider uppercase leading-none truncate">
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <h1 class="font-display font-extrabold text-base sm:text-2xl tracking-wider uppercase leading-none truncate">
                             <span class="text-gradient-hw">HOT WHEELS</span> <span class="text-white">WORLD TOUR</span>
                         </h1>
-                        <span id="header-progress-pill" class="hidden md:inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-slate-800/90 text-hw-fire border border-hw-fire/30">
-                            0/45,000 Desbloqueados
+                        <span id="header-progress-pill" class="inline-flex items-center gap-1 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full bg-slate-800/90 text-hw-fire border border-hw-fire/30 shrink-0">
+                            0/45,000
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 truncate mt-0.5">32 Mapas Mundiales &bull; 45,000 Carros Icónicos &bull; Escanea carro + base para desbloquear</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-400 truncate mt-0.5">32 Mapas &bull; 45,000 Carros &bull; Escanea arriba + base</p>
                 </div>
             </div>
 
             <!-- Controles superiores derechos: Sonido, Reiniciar y Botón Principal de Escaneo -->
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                     id="btn-sound-toggle"
                     onclick="toggleSound()"
-                    class="p-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-hw-border text-slate-300 hover:text-hw-fire transition-colors cursor-pointer"
+                    class="p-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 border border-hw-border text-slate-300 hover:text-hw-fire transition-colors cursor-pointer"
                     title="Activar/Silenciar efectos de pista y desbloqueo"
                 >
                     <i id="sound-icon" data-lucide="volume-2" class="w-4 h-4"></i>
@@ -156,7 +165,7 @@
 
                 <button
                     onclick="openResetModal()"
-                    class="hidden sm:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-hw-border hover:border-rose-500/40 font-semibold px-3 py-2.5 rounded-xl transition-all cursor-pointer text-xs"
+                    class="hidden md:inline-flex items-center gap-1.5 bg-slate-900 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-hw-border hover:border-rose-500/40 font-semibold px-3 py-2.5 rounded-xl transition-all cursor-pointer text-xs"
                     title="Reiniciar progreso y volver a bloquear todos los autos"
                 >
                     <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
@@ -166,11 +175,11 @@
                 <!-- BOTÓN FIJO SUPERIOR DERECHO SOLICITADO -->
                 <button
                     onclick="openScannerModal(null)"
-                    class="btn-scan-glow inline-flex items-center gap-2 bg-gradient-to-r from-hw-track via-hw-crimson to-hw-fire hover:brightness-110 text-white font-display font-extrabold uppercase tracking-wider px-3.5 sm:px-5 py-2.5 rounded-xl transition-all active:scale-95 cursor-pointer text-xs sm:text-sm"
+                    class="btn-scan-glow inline-flex items-center gap-1.5 sm:gap-2 bg-gradient-to-r from-hw-track via-hw-crimson to-hw-fire hover:brightness-110 text-white font-display font-extrabold uppercase tracking-wider px-3 sm:px-5 py-2.5 min-h-[42px] rounded-xl transition-all active:scale-95 cursor-pointer text-xs sm:text-sm"
                 >
                     <i data-lucide="camera" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
                     <span class="hidden sm:inline">Escanear Carro (Arriba + Base)</span>
-                    <span class="sm:hidden">Escanear Carro</span>
+                    <span class="sm:hidden">Escanear</span>
                 </button>
             </div>
         </div>
@@ -179,145 +188,158 @@
     <!-- ===================================================================== -->
     <!-- CONTENIDO PRINCIPAL                                                   -->
     <!-- ===================================================================== -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-6">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-5 space-y-4 sm:space-y-6">
 
         <!-- ================================================================= -->
         <!-- SECCIÓN 1: SELECTOR DE AUTOPISTAS TEMÁTICAS Y PISTA EN VIVO        -->
         <!-- ================================================================= -->
-        <section class="bg-hw-panel border border-hw-border rounded-3xl overflow-hidden shadow-2xl">
-            <!-- Barra superior de selección de autopistas por origen/estilo -->
-            <div class="p-4 border-b border-hw-border bg-slate-950/70 flex flex-col gap-3">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selecciona Autopista Mundial (32 Mapas):</span>
+        <section class="bg-hw-panel border border-hw-border rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl">
+            <!-- Barra superior de selección de autopistas: deslizable en móvil, cuadrícula en PC -->
+            <div class="p-3 sm:p-4 border-b border-hw-border bg-slate-950/70 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-hw-track"></i>
+                        Autopistas Mundiales (32 Mapas)
+                    </span>
+                    <span class="sm:hidden text-[10px] font-semibold text-hw-fire flex items-center gap-1">
+                        Desliza <i data-lucide="arrow-right" class="w-3 h-3"></i>
+                    </span>
                     <span id="track-subtitle" class="text-[11px] text-slate-400 truncate hidden sm:inline">Observa autos de los 32 mapas mundiales haciendo acrobacias simultáneas</span>
                 </div>
-                <!-- Botones de autopistas temáticas mundiales (32 Mapas + Global) -->
-                <div class="flex flex-wrap gap-1.5" id="track-selector-buttons">
-                    <button onclick="selectTrack('all')" data-track="all" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-hw-track text-white shadow cursor-pointer transition-all">
+                <!-- Carrusel horizontal en celular / Wrap ordenado en tablet y escritorio -->
+                <div class="flex overflow-x-auto sm:flex-wrap gap-2 pb-1 sm:pb-0 no-scrollbar snap-x" id="track-selector-buttons">
+                    <button onclick="selectTrack('all')" data-track="all" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-hw-track text-white shadow cursor-pointer transition-all">
                         🌍 Mundo Completo (45,000)
                     </button>
-                    <button onclick="selectTrack('japan')" data-track="japan" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('japan')" data-track="japan" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇯🇵 Japón JDM
                     </button>
-                    <button onclick="selectTrack('usa')" data-track="usa" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('usa')" data-track="usa" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇺🇸 EE.UU. Muscle
                     </button>
-                    <button onclick="selectTrack('italy')" data-track="italy" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('italy')" data-track="italy" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇮🇹 Italia Exotics
                     </button>
-                    <button onclick="selectTrack('germany')" data-track="germany" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('germany')" data-track="germany" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇩🇪 Alemania Autobahn
                     </button>
-                    <button onclick="selectTrack('uk')" data-track="uk" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('uk')" data-track="uk" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇬🇧 Reino Unido GP
                     </button>
-                    <button onclick="selectTrack('france')" data-track="france" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('france')" data-track="france" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇫🇷 Francia Le Mans
                     </button>
-                    <button onclick="selectTrack('sweden')" data-track="sweden" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('sweden')" data-track="sweden" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇸🇪 Suecia Hypercars
                     </button>
-                    <button onclick="selectTrack('korea')" data-track="korea" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('korea')" data-track="korea" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇰🇷 Corea Seúl N-Line
                     </button>
-                    <button onclick="selectTrack('australia')" data-track="australia" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('australia')" data-track="australia" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇦🇺 Australia Outback V8
                     </button>
-                    <button onclick="selectTrack('uae')" data-track="uae" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('uae')" data-track="uae" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇦🇪 Dubái Dunes &amp; Gold
                     </button>
-                    <button onclick="selectTrack('mexico')" data-track="mexico" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('mexico')" data-track="mexico" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇲🇽 México Baja 1000
                     </button>
-                    <button onclick="selectTrack('latam')" data-track="latam" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('latam')" data-track="latam" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🌎 Sudamérica Andes
                     </button>
-                    <button onclick="selectTrack('peru')" data-track="peru" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('peru')" data-track="peru" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇵🇪 Perú Machu Picchu &amp; Dakar
                     </button>
-                    <button onclick="selectTrack('brazil')" data-track="brazil" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('brazil')" data-track="brazil" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇧🇷 Brasil Interlagos &amp; Río
                     </button>
-                    <button onclick="selectTrack('spain')" data-track="spain" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('spain')" data-track="spain" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇪🇸 España Barcelona &amp; Montmeló
                     </button>
-                    <button onclick="selectTrack('monaco')" data-track="monaco" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('monaco')" data-track="monaco" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇲🇨 Mónaco Casino &amp; Puerto
                     </button>
-                    <button onclick="selectTrack('china')" data-track="china" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('china')" data-track="china" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇨🇳 China Gran Muralla &amp; Shanghái
                     </button>
-                    <button onclick="selectTrack('egypt')" data-track="egypt" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('egypt')" data-track="egypt" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇪🇬 Egipto Pirámides de Giza
                     </button>
-                    <button onclick="selectTrack('iceland')" data-track="iceland" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('iceland')" data-track="iceland" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇮🇸 Islandia Volcán &amp; Géiseres
                     </button>
-                    <button onclick="selectTrack('moon')" data-track="moon" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('moon')" data-track="moon" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🚀 Base Lunar Gravedad Cero
                     </button>
-                    <button onclick="selectTrack('argentina')" data-track="argentina" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('argentina')" data-track="argentina" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇦🇷 Argentina Patagonia &amp; Obelisco
                     </button>
-                    <button onclick="selectTrack('chile')" data-track="chile" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('chile')" data-track="chile" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇨🇱 Chile Atacama &amp; Torres del Paine
                     </button>
-                    <button onclick="selectTrack('colombia')" data-track="colombia" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('colombia')" data-track="colombia" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇨🇴 Colombia Cartagena &amp; Nevados
                     </button>
-                    <button onclick="selectTrack('india')" data-track="india" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('india')" data-track="india" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇮🇳 India Taj Mahal &amp; Buddh GP
                     </button>
-                    <button onclick="selectTrack('greece')" data-track="greece" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('greece')" data-track="greece" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇬🇷 Grecia Acrópolis &amp; Santorini
                     </button>
-                    <button onclick="selectTrack('southafrica')" data-track="southafrica" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('southafrica')" data-track="southafrica" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇿🇦 Sudáfrica Safari &amp; Table Mountain
                     </button>
-                    <button onclick="selectTrack('singapore')" data-track="singapore" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('singapore')" data-track="singapore" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇸🇬 Singapur Marina Bay F1 Nocturno
                     </button>
-                    <button onclick="selectTrack('atlantis')" data-track="atlantis" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('atlantis')" data-track="atlantis" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🌊 Atlántida Túnel Submarino Neón
                     </button>
-                    <button onclick="selectTrack('canada')" data-track="canada" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('canada')" data-track="canada" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🇨🇦 Canadá Ice Rally
                     </button>
-                    <button onclick="selectTrack('sth')" data-track="sth" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('sth')" data-track="sth" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🏆 Super Treasure Hunts
                     </button>
-                    <button onclick="selectTrack('pop')" data-track="pop" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('pop')" data-track="pop" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🎬 Hollywood &amp; Cine
                     </button>
-                    <button onclick="selectTrack('fantasy')" data-track="fantasy" class="track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
+                    <button onclick="selectTrack('fantasy')" data-track="fantasy" class="track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all">
                         🔥 HW City Arena
                     </button>
                 </div>
             </div>
 
             <!-- Lienzo Interactivo 2D de Pistas Naranjas, Loopings 360°, Aros de Fuego y Acrobacias -->
-            <div id="canvas-wrapper" class="relative w-full h-[330px] sm:h-[400px] lg:h-[440px] bg-hw-navy overflow-hidden select-none">
+            <div id="canvas-wrapper" class="relative w-full h-[265px] sm:h-[380px] lg:h-[440px] bg-hw-navy overflow-hidden select-none">
                 <canvas id="stunt-canvas"></canvas>
 
                 <!-- HUD flotante informativo sobre la pista -->
-                <div class="absolute top-3 left-3 sm:top-4 sm:left-4 pointer-events-none flex flex-wrap items-center gap-2">
-                    <span id="hud-track-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/75 border border-hw-track/50 text-xs font-display font-bold uppercase tracking-wider text-hw-fire backdrop-blur-md">
-                        <i data-lucide="zap" class="w-3.5 h-3.5 text-hw-track"></i>
+                <div class="absolute top-2.5 left-2.5 right-2.5 sm:right-auto sm:top-4 sm:left-4 pointer-events-none flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <span id="hud-track-badge" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full bg-black/80 border border-hw-track/50 text-[11px] sm:text-xs font-display font-bold uppercase tracking-wider text-hw-fire backdrop-blur-md truncate max-w-full">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 text-hw-track shrink-0"></i>
                         Todas las Autopistas Activas
                     </span>
-                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 border border-white/10 text-[11px] text-slate-300 backdrop-blur-md">
+                    <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 border border-white/10 text-[11px] text-slate-300 backdrop-blur-md">
                         <i data-lucide="lock" class="w-3 h-3 text-hw-fire"></i> Silueta + Candado = Bloqueado &bull; Toca un carro en pista para escanearlo
                     </span>
                 </div>
 
+                <!-- Indicación táctil compacta en esquina inferior izquierda para móviles -->
+                <div class="sm:hidden absolute bottom-2.5 left-2.5 pointer-events-none">
+                    <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-black/75 border border-white/10 text-[10px] text-slate-300 backdrop-blur-md">
+                        <i data-lucide="hand" class="w-3 h-3 text-hw-fire"></i> Toca un auto en pista
+                    </span>
+                </div>
+
                 <!-- Botón rápido de turbo/acrobacia extra en pista -->
-                <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-2">
+                <div class="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 flex items-center gap-2">
                     <button
                         onclick="triggerBoostWave()"
-                        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-black/80 hover:bg-hw-track border border-hw-track/60 text-white font-display font-bold uppercase tracking-wider text-xs backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-lg"
+                        class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 min-h-[38px] rounded-xl bg-black/85 hover:bg-hw-track border border-hw-track/60 text-white font-display font-bold uppercase tracking-wider text-[11px] sm:text-xs backdrop-blur-md transition-all active:scale-95 cursor-pointer shadow-lg"
                     >
                         <i data-lucide="flame" class="w-4 h-4 text-hw-fire"></i>
-                        Nitro Acrobático
+                        <span>Nitro</span>
                     </button>
                 </div>
             </div>
@@ -326,52 +348,52 @@
         <!-- ================================================================= -->
         <!-- SECCIÓN 2: MÉTRICAS DE PROGRESO DEL GARAJE                        -->
         <!-- ================================================================= -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-            <div class="bg-hw-panel border border-hw-border rounded-2xl p-4 flex items-start justify-between">
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
+            <div class="bg-hw-panel border border-hw-border rounded-2xl p-3 sm:p-4 flex items-start justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Catálogo Mundial</p>
-                    <p id="kpi-total" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">45,000</p>
-                    <p class="text-[11px] text-slate-500 mt-1">En 32 mapas internacionales</p>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400">Catálogo</p>
+                    <p id="kpi-total" class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-0.5 sm:mt-1">45,000</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 sm:mt-1">32 mapas mundiales</p>
                 </div>
-                <div class="p-2.5 rounded-xl bg-slate-800/80 text-slate-300">
-                    <i data-lucide="globe" class="w-5 h-5"></i>
+                <div class="p-2 sm:p-2.5 rounded-xl bg-slate-800/80 text-slate-300">
+                    <i data-lucide="globe" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
             </div>
 
-            <div class="bg-hw-panel border border-emerald-500/25 rounded-2xl p-4 flex items-start justify-between">
+            <div class="bg-hw-panel border border-emerald-500/25 rounded-2xl p-3 sm:p-4 flex items-start justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Desbloqueados</p>
-                    <p id="kpi-unlocked" class="font-display font-extrabold text-3xl sm:text-4xl text-emerald-400 mt-1">0</p>
-                    <p class="text-[11px] text-slate-500 mt-1">Con foto de carro + base</p>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-emerald-400">Desbloqueados</p>
+                    <p id="kpi-unlocked" class="font-display font-extrabold text-2xl sm:text-4xl text-emerald-400 mt-0.5 sm:mt-1">0</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 sm:mt-1">Carro + base listos</p>
                 </div>
-                <div class="p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
-                    <i data-lucide="unlock" class="w-5 h-5"></i>
+                <div class="p-2 sm:p-2.5 rounded-xl bg-emerald-500/10 text-emerald-400">
+                    <i data-lucide="unlock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
             </div>
 
-            <div class="bg-hw-panel border border-amber-500/25 rounded-2xl p-4 flex items-start justify-between">
+            <div class="bg-hw-panel border border-amber-500/25 rounded-2xl p-3 sm:p-4 flex items-start justify-between">
                 <div>
-                    <p class="text-xs font-semibold uppercase tracking-wider text-hw-fire">Bloqueados en Pista</p>
-                    <p id="kpi-locked" class="font-display font-extrabold text-3xl sm:text-4xl text-hw-fire mt-1">45,000</p>
-                    <p class="text-[11px] text-slate-500 mt-1">Corriendo como siluetas</p>
+                    <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-hw-fire">Bloqueados</p>
+                    <p id="kpi-locked" class="font-display font-extrabold text-2xl sm:text-4xl text-hw-fire mt-0.5 sm:mt-1">45,000</p>
+                    <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 sm:mt-1">Siluetas en pista</p>
                 </div>
-                <div class="p-2.5 rounded-xl bg-amber-500/10 text-hw-fire">
-                    <i data-lucide="lock" class="w-5 h-5"></i>
+                <div class="p-2 sm:p-2.5 rounded-xl bg-amber-500/10 text-hw-fire">
+                    <i data-lucide="lock" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                 </div>
             </div>
 
-            <div class="bg-hw-panel border border-hw-border rounded-2xl p-4 flex flex-col justify-between">
+            <div class="bg-hw-panel border border-hw-border rounded-2xl p-3 sm:p-4 flex flex-col justify-between">
                 <div class="flex items-start justify-between">
                     <div>
-                        <p class="text-xs font-semibold uppercase tracking-wider text-hw-cyan">Progreso Total</p>
-                        <p id="kpi-percent" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-1">0%</p>
+                        <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-hw-cyan">Progreso</p>
+                        <p id="kpi-percent" class="font-display font-extrabold text-2xl sm:text-4xl text-white mt-0.5 sm:mt-1">0%</p>
                     </div>
-                    <div class="p-2.5 rounded-xl bg-cyan-500/10 text-hw-cyan">
-                        <i data-lucide="trophy" class="w-5 h-5"></i>
+                    <div class="p-2 sm:p-2.5 rounded-xl bg-cyan-500/10 text-hw-cyan">
+                        <i data-lucide="trophy" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     </div>
                 </div>
-                <div class="mt-3">
-                    <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="mt-2 sm:mt-3">
+                    <div class="w-full h-2 sm:h-2.5 bg-slate-800 rounded-full overflow-hidden">
                         <div id="kpi-progress-bar" class="h-full bg-gradient-to-r from-hw-track via-hw-fire to-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
                     </div>
                 </div>
@@ -381,23 +403,23 @@
         <!-- ================================================================= -->
         <!-- SECCIÓN 3: FILTROS Y CATÁLOGO / GARAJE INFERIOR                   -->
         <!-- ================================================================= -->
-        <section class="bg-hw-panel border border-hw-border rounded-2xl p-4 space-y-4">
-            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+        <section class="bg-hw-panel border border-hw-border rounded-2xl p-3 sm:p-4 space-y-3 sm:space-y-4">
+            <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 sm:gap-4">
                 <!-- Pestañas de estado -->
-                <div class="flex flex-wrap sm:flex-nowrap p-1 bg-hw-navy rounded-xl border border-hw-border gap-1">
-                    <button id="tab-all" onclick="setStatusTab('all')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer whitespace-nowrap">
-                        Todos <span id="tab-count-all" class="ml-1 opacity-85">(45,000)</span>
+                <div class="grid grid-cols-3 sm:flex p-1 bg-hw-navy rounded-xl border border-hw-border gap-1">
+                    <button id="tab-all" onclick="setStatusTab('all')" class="px-2 sm:px-3.5 py-2.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer truncate">
+                        Todos <span id="tab-count-all" class="opacity-85">(45,000)</span>
                     </button>
-                    <button id="tab-unlocked" onclick="setStatusTab('unlocked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
-                        Desbloqueados <span id="tab-count-unlocked" class="ml-1 opacity-85">(0)</span>
+                    <button id="tab-unlocked" onclick="setStatusTab('unlocked')" class="px-2 sm:px-3.5 py-2.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer truncate">
+                        Garaje <span id="tab-count-unlocked" class="opacity-85">(0)</span>
                     </button>
-                    <button id="tab-locked" onclick="setStatusTab('locked')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
-                        Bloqueados <span id="tab-count-locked" class="ml-1 opacity-85">(45,000)</span>
+                    <button id="tab-locked" onclick="setStatusTab('locked')" class="px-2 sm:px-3.5 py-2.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer truncate">
+                        Faltan <span id="tab-count-locked" class="opacity-85">(45,000)</span>
                     </button>
                 </div>
 
                 <!-- Buscador y filtro por autopista de origen -->
-                <div class="flex flex-col sm:flex-row gap-3 w-full xl:w-auto">
+                <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full xl:w-auto">
                     <div class="relative flex-1 sm:w-64">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                         <input
@@ -405,33 +427,11 @@
                             id="search-input"
                             oninput="onSearchInput()"
                             placeholder="Buscar modelo, #número o país..."
-                            class="w-full bg-hw-navy border border-hw-border focus:border-hw-track rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 outline-none"
+                            class="w-full bg-hw-navy border border-hw-border focus:border-hw-track rounded-xl pl-10 pr-4 py-2.5 sm:py-2 text-sm text-white placeholder-slate-500 outline-none"
                         >
                     </div>
                     <div class="relative sm:w-72">
-                        <select id="origin-filter" onchange="onOriginFilterChange()" class="w-full bg-hw-navy border border-hw-border focus:border-hw-cyan rounded-xl px-3.5 py-2 text-sm text-white outline-none appearance-none cursor-pointer">
-                            <option value="all">🌍 Todos los Mapas Mundiales (32)</option>
-                            <option value="japan">🇯🇵 Japón - JDM Tokyo Drift</option>
-                            <option value="usa">🇺🇸 EE.UU. - Muscle &amp; Desert Canyon</option>
-                            <option value="italy">🇮🇹 Italia - Maranello &amp; Monza</option>
-                            <option value="germany">🇩🇪 Alemania - Nürburgring &amp; Autobahn</option>
-                            <option value="uk">🇬🇧 Reino Unido - London &amp; Silverstone</option>
-                            <option value="france">🇫🇷 Francia - Circuit de la Sarthe (Le Mans)</option>
-                            <option value="sweden">🇸🇪 Suecia - Ängelholm &amp; Arctic Hypercars</option>
-                            <option value="korea">🇰🇷 Corea del Sur - Seoul N-Line Night</option>
-                            <option value="australia">🇦🇺 Australia - Outback V8 Supercars</option>
-                            <option value="uae">🇦🇪 Emiratos Árabes - Dubái Gold &amp; Dunes</option>
-                            <option value="mexico">🇲🇽 México - Baja 1000 &amp; Teotihuacán</option>
-                            <option value="latam">🌎 Sudamérica - Andes &amp; Amazonas</option>
-                            <option value="peru">🇵🇪 Perú - Machu Picchu &amp; Dunas de Ica</option>
-                            <option value="brazil">🇧🇷 Brasil - Interlagos &amp; Cristo Redentor</option>
-                            <option value="spain">🇪🇸 España - Barcelona &amp; Montmeló GP</option>
-                            <option value="monaco">🇲🇨 Mónaco - Montecarlo &amp; Túnel F1</option>
-                            <option value="china">🇨🇳 China - Gran Muralla &amp; Shanghái</option>
-                            <option value="egypt">🇪🇬 Egipto - Pirámides de Giza &amp; Esfinge</option>
-                            <option value="iceland">🇮🇸 Islandia - Volcán &amp; Géiseres Árticos</option>
-                            <option value="moon">🚀 Base Lunar - Gravedad Cero Orbital</option>
-                            <option value="argentina">🇦🇷 Argentina - Patagonia &amp; Obelisco Buenos Aires</option>
+                        <select id="origin-filter" onchange="onOriginFilterChange()" class="w-full bg-hw-navy border border-hw-border focus:border-hw-cyan rounded-xl px-3.5 py-2.5 sm:py-2 text-sm text-white outline-none appearance-none cursor-pointer">
                             <option value="chile">🇨🇱 Chile - Desierto de Atacama &amp; Torres del Paine</option>
                             <option value="colombia">🇨🇴 Colombia - Cartagena Murallas &amp; Nevados</option>
                             <option value="india">🇮🇳 India - Taj Mahal &amp; Circuito Buddh</option>
@@ -452,23 +452,23 @@
 
         <!-- Cuadrícula del Garaje -->
         <section>
-            <div id="garage-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            <div id="garage-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-5">
                 <!-- Tarjetas generadas dinámicamente -->
             </div>
 
             <!-- Controles de Paginación / Carga progresiva para los 45,000 modelos -->
-            <div id="pagination-controls" class="hidden mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-hw-panel border border-hw-border rounded-2xl p-4">
-                <p id="pagination-info" class="text-xs sm:text-sm text-slate-400 font-medium">
+            <div id="pagination-controls" class="hidden mt-5 sm:mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 bg-hw-panel border border-hw-border rounded-2xl p-3.5 sm:p-4">
+                <p id="pagination-info" class="text-xs sm:text-sm text-slate-400 font-medium text-center sm:text-left">
                     Mostrando 1 - 48 de 45,000 modelos
                 </p>
-                <div class="flex items-center gap-2">
-                    <button id="btn-prev-page" onclick="changeGaragePage(-1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
+                <div class="flex items-center justify-between sm:justify-end w-full sm:w-auto gap-2">
+                    <button id="btn-prev-page" onclick="changeGaragePage(-1)" class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
                         &larr; Anterior
                     </button>
-                    <span id="pagination-page-badge" class="px-3 py-2 rounded-xl bg-hw-navy border border-hw-border text-xs font-mono font-bold text-hw-fire">
+                    <span id="pagination-page-badge" class="px-3 py-2.5 sm:py-2 rounded-xl bg-hw-navy border border-hw-border text-xs font-mono font-bold text-hw-fire shrink-0">
                         Pág 1 / 938
                     </span>
-                    <button id="btn-next-page" onclick="changeGaragePage(1)" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
+                    <button id="btn-next-page" onclick="changeGaragePage(1)" class="flex-1 sm:flex-none px-4 py-2.5 sm:py-2 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 border border-hw-border text-xs sm:text-sm font-semibold text-white transition-all cursor-pointer">
                         Siguiente &rarr;
                     </button>
                 </div>
@@ -503,38 +503,38 @@
     <!-- ===================================================================== -->
     <!-- MODAL ESCÁNER DE 2 PASOS OBLIGATORIOS (CARRO + PARTE BAJA / CHASIS)   -->
     <!-- ===================================================================== -->
-    <div id="scanner-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md">
-        <div class="bg-hw-panel border border-hw-border rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[94vh]">
+    <div id="scanner-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 bg-black/85 backdrop-blur-md">
+        <div class="bg-hw-panel border-t sm:border border-hw-border rounded-t-3xl sm:rounded-3xl w-full max-w-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
             <!-- Cabecera del Escáner -->
-            <div class="px-5 py-4 border-b border-hw-border flex items-center justify-between bg-slate-950/80 shrink-0">
+            <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-hw-border flex items-center justify-between bg-slate-950/80 shrink-0">
                 <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-2.5 h-7 rounded-full bg-gradient-to-b from-hw-track to-hw-fire shrink-0"></span>
                     <div class="truncate">
-                        <p class="text-[11px] font-bold uppercase tracking-widest text-hw-fire">Escáner de Autenticación Hot Wheels</p>
-                        <h3 id="scanner-header-title" class="font-display font-extrabold text-xl uppercase text-white leading-tight truncate">
+                        <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-hw-fire">Escáner Hot Wheels (2 Pasos)</p>
+                        <h3 id="scanner-header-title" class="font-display font-extrabold text-lg sm:text-xl uppercase text-white leading-tight truncate">
                             Foto del Carro + Parte Baja
                         </h3>
                     </div>
                 </div>
-                <button onclick="closeScannerModal()" class="p-2 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0">
+                <button onclick="closeScannerModal()" class="p-2.5 text-slate-400 hover:text-white hover:bg-slate-800 rounded-xl transition-colors cursor-pointer shrink-0">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Contenido desplazable del escáner -->
-            <div class="p-5 space-y-4 overflow-y-auto">
+            <div class="p-4 sm:p-5 space-y-3.5 sm:space-y-4 overflow-y-auto">
                 <!-- Buscador rápido + Selector de modelo -->
                 <div class="bg-hw-navy border border-hw-border rounded-2xl p-3 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <label for="scanner-car-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                            Modelo a Desbloquear en Pista y Garaje:
+                            Modelo a Desbloquear:
                         </label>
                         <input
                             type="text"
                             id="scanner-quick-search"
                             oninput="populateScannerCarDropdown()"
                             placeholder="Filtrar #número o nombre..."
-                            class="w-40 sm:w-48 bg-slate-950 border border-hw-border focus:border-hw-fire rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 outline-none"
+                            class="w-full sm:w-48 bg-slate-950 border border-hw-border focus:border-hw-fire rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none"
                         >
                     </div>
                     <div class="relative">
@@ -546,54 +546,54 @@
                 </div>
 
                 <!-- Indicador de Progreso de los 2 Pasos Obligatorios -->
-                <div class="grid grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-2 gap-2">
                     <!-- Indicador Paso 1 -->
-                    <div id="step1-pill" class="rounded-2xl p-3 border border-hw-track bg-hw-track/10 transition-all">
+                    <div id="step1-pill" class="rounded-2xl p-2.5 sm:p-3 border border-hw-track bg-hw-track/10 transition-all">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-hw-fire">Paso 1 de 2</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-hw-fire">Paso 1 de 2</span>
                             <span id="step1-status-icon"><i data-lucide="camera" class="w-4 h-4 text-hw-track"></i></span>
                         </div>
-                        <p class="font-display font-bold text-base text-white mt-0.5">Vista del Carro</p>
-                        <p id="step1-sub" class="text-[11px] text-slate-400">Lateral o superior</p>
+                        <p class="font-display font-bold text-sm sm:text-base text-white mt-0.5">Vista del Carro</p>
+                        <p id="step1-sub" class="text-[10px] sm:text-[11px] text-slate-400">Lateral o superior</p>
                     </div>
 
                     <!-- Indicador Paso 2 -->
-                    <div id="step2-pill" class="rounded-2xl p-3 border border-hw-border bg-hw-navy/70 opacity-70 transition-all">
+                    <div id="step2-pill" class="rounded-2xl p-2.5 sm:p-3 border border-hw-border bg-hw-navy/70 opacity-70 transition-all">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Paso 2 de 2</span>
+                            <span class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-400">Paso 2 de 2</span>
                             <span id="step2-status-icon"><i data-lucide="scan-line" class="w-4 h-4 text-slate-500"></i></span>
                         </div>
-                        <p class="font-display font-bold text-base text-slate-200 mt-0.5">Parte Baja / Chasis</p>
-                        <p id="step2-sub" class="text-[11px] text-slate-500">Base con nombre/molde</p>
+                        <p class="font-display font-bold text-sm sm:text-base text-slate-200 mt-0.5">Parte Baja / Chasis</p>
+                        <p id="step2-sub" class="text-[10px] sm:text-[11px] text-slate-500">Base con nombre/molde</p>
                     </div>
                 </div>
 
                 <!-- Visor de Cámara con Guía Visual Dinámica (Carro vs Parte Baja) -->
-                <div class="relative w-full h-60 sm:h-68 bg-hw-navy border border-hw-border rounded-2xl overflow-hidden flex items-center justify-center">
+                <div class="relative w-full h-52 sm:h-68 bg-hw-navy border border-hw-border rounded-2xl overflow-hidden flex items-center justify-center">
                     <video id="scanner-video" class="w-full h-full object-cover" autoplay playsinline muted></video>
 
                     <!-- Guía de encuadre superpuesta -->
-                    <div id="scanner-guide-overlay" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-4">
-                        <div id="guide-frame-box" class="w-4/5 h-36 border-2 border-dashed border-hw-fire/85 rounded-2xl flex flex-col items-center justify-center bg-black/20 backdrop-blur-[1px]">
-                            <i id="guide-icon" data-lucide="car" class="w-8 h-8 text-hw-fire mb-1"></i>
-                            <span id="guide-label" class="font-display font-bold text-sm uppercase tracking-wider text-white bg-black/65 px-3 py-0.5 rounded-full">
+                    <div id="scanner-guide-overlay" class="absolute inset-0 pointer-events-none flex flex-col items-center justify-center p-3 sm:p-4">
+                        <div id="guide-frame-box" class="w-11/12 sm:w-4/5 h-32 sm:h-36 border-2 border-dashed border-hw-fire/85 rounded-2xl flex flex-col items-center justify-center bg-black/20 backdrop-blur-[1px] px-2 text-center">
+                            <i id="guide-icon" data-lucide="car" class="w-7 h-7 sm:w-8 sm:h-8 text-hw-fire mb-1"></i>
+                            <span id="guide-label" class="font-display font-bold text-xs sm:text-sm uppercase tracking-wider text-white bg-black/65 px-3 py-0.5 rounded-full">
                                 Encuadra el Carro (Arriba / Lateral)
                             </span>
                         </div>
                     </div>
 
                     <!-- Miniatura del Paso 1 cuando ya estamos en el Paso 2 -->
-                    <div id="step1-captured-badge" class="hidden absolute top-3 left-3 items-center gap-2 bg-black/80 border border-emerald-500/50 rounded-xl p-1.5 pr-3 backdrop-blur-md">
-                        <img id="step1-thumb-img" src="" alt="Foto Carro" class="w-10 h-8 object-cover rounded-lg">
+                    <div id="step1-captured-badge" class="hidden absolute top-2.5 left-2.5 items-center gap-2 bg-black/80 border border-emerald-500/50 rounded-xl p-1.5 pr-3 backdrop-blur-md">
+                        <img id="step1-thumb-img" src="" alt="Foto Carro" class="w-9 h-7 sm:w-10 sm:h-8 object-cover rounded-lg">
                         <div>
                             <p class="text-[10px] font-bold uppercase text-emerald-400 leading-none">Paso 1 Listo</p>
-                            <p class="text-[11px] text-slate-200 leading-tight">Ahora voltea el carro</p>
+                            <p class="text-[10px] sm:text-[11px] text-slate-200 leading-tight">Ahora voltea el carro</p>
                         </div>
                     </div>
 
                     <!-- Respaldo si no hay cámara disponible -->
-                    <div id="scanner-fallback-box" class="hidden text-center px-6 py-4 space-y-3 z-10 bg-hw-navy/95 inset-0 absolute flex-col items-center justify-center">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-hw-fire flex items-center justify-center mx-auto">
+                    <div id="scanner-fallback-box" class="hidden text-center px-5 py-4 space-y-3 z-10 bg-hw-navy/95 inset-0 absolute flex-col items-center justify-center">
+                        <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-hw-fire flex items-center justify-center mx-auto">
                             <i data-lucide="camera-off" class="w-6 h-6"></i>
                         </div>
                         <p id="scanner-error-text" class="text-xs sm:text-sm text-slate-300 max-w-sm">
@@ -607,12 +607,12 @@
                 </div>
 
                 <!-- Botones de Captura / Galería (Avance automático sin botones extra) -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pb-2 sm:pb-0">
                     <button
                         id="btn-scanner-capture"
                         type="button"
                         onclick="captureScannerStep()"
-                        class="flex items-center justify-center gap-2 bg-gradient-to-r from-hw-track via-hw-crimson to-hw-fire hover:brightness-110 text-white font-display font-extrabold uppercase tracking-wider py-3 px-4 rounded-xl shadow-lg shadow-orange-600/30 transition-all active:scale-95 cursor-pointer text-sm sm:text-base"
+                        class="flex items-center justify-center gap-2 bg-gradient-to-r from-hw-track via-hw-crimson to-hw-fire hover:brightness-110 text-white font-display font-extrabold uppercase tracking-wider py-3.5 sm:py-3 px-4 rounded-xl shadow-lg shadow-orange-600/30 transition-all active:scale-95 cursor-pointer text-sm sm:text-base"
                     >
                         <i data-lucide="camera" class="w-5 h-5"></i>
                         <span id="capture-btn-label">Capturar Carro (Paso 1)</span>
@@ -621,7 +621,7 @@
                     <button
                         type="button"
                         onclick="triggerScannerGallery()"
-                        class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-hw-border text-slate-100 font-semibold py-3 px-4 rounded-xl transition-all cursor-pointer text-xs sm:text-sm"
+                        class="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 border border-hw-border text-slate-100 font-semibold py-3.5 sm:py-3 px-4 rounded-xl transition-all cursor-pointer text-xs sm:text-sm"
                     >
                         <i data-lucide="image" class="w-4 h-4 text-hw-cyan"></i>
                         <span id="gallery-btn-label">Elegir de Galería (Paso 1)</span>
@@ -1826,20 +1826,21 @@
             document.querySelectorAll('.track-tab').forEach(btn => {
                 const isSelected = btn.getAttribute('data-track') === trackId;
                 if (isSelected) {
-                    btn.className = 'track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-hw-track text-white shadow cursor-pointer transition-all';
+                    btn.className = 'track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-hw-track text-white shadow cursor-pointer transition-all';
+                    btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
                 } else {
-                    btn.className = 'track-tab px-2.5 py-1.5 rounded-xl text-[11px] font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all';
+                    btn.className = 'track-tab shrink-0 snap-start px-3 py-2 min-h-[38px] rounded-xl text-xs font-bold uppercase tracking-wide bg-slate-900 text-slate-300 hover:text-white border border-hw-border cursor-pointer transition-all';
                 }
             });
 
             const badge = document.getElementById('hud-track-badge');
             const sub = document.getElementById('track-subtitle');
             if (trackId === 'all') {
-                badge.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-hw-track"></i> Mundo Completo Activo (${catalogState.length.toLocaleString()} Carros)`;
+                badge.innerHTML = `<i data-lucide="globe" class="w-3.5 h-3.5 text-hw-track shrink-0"></i> Mundo Completo Activo (${catalogState.length.toLocaleString()})`;
                 sub.textContent = 'Observa autos de los 32 mapas mundiales haciendo acrobacias simultáneas';
             } else {
                 const theme = TRACK_THEMES[trackId];
-                badge.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 text-hw-fire"></i> ${escapeHtml(theme.label)}`;
+                badge.innerHTML = `<i data-lucide="zap" class="w-3.5 h-3.5 text-hw-fire shrink-0"></i> ${escapeHtml(theme.label)}`;
                 sub.textContent = theme.desc;
             }
 
@@ -1864,9 +1865,9 @@
             };
             Object.entries(map).forEach(([key, el]) => {
                 if (key === tab) {
-                    el.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer whitespace-nowrap';
+                    el.className = 'px-2 sm:px-3.5 py-2.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold bg-hw-track text-white shadow transition-all cursor-pointer truncate';
                 } else {
-                    el.className = 'flex-1 sm:flex-none px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap';
+                    el.className = 'px-2 sm:px-3.5 py-2.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-semibold text-slate-400 hover:text-white transition-all cursor-pointer truncate';
                 }
             });
             renderGarage();
@@ -1914,22 +1915,34 @@
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
-            canvas.addEventListener('click', (e) => {
+            function handleTrackPointerHit(clientX, clientY) {
                 const rect = canvas.getBoundingClientRect();
-                const clickX = e.clientX - rect.left;
-                const clickY = e.clientY - rect.top;
+                const hitX = clientX - rect.left;
+                const hitY = clientY - rect.top;
 
                 for (let i = trackAgents.length - 1; i >= 0; i--) {
                     const ag = trackAgents[i];
                     if (ag.screenX !== undefined && ag.screenY !== undefined) {
-                        const dist = Math.hypot(clickX - ag.screenX, clickY - ag.screenY);
-                        if (dist < 38) {
+                        const dist = Math.hypot(hitX - ag.screenX, hitY - ag.screenY);
+                        if (dist < 44) {
                             openScannerModal(ag.carId);
-                            return;
+                            return true;
                         }
                     }
                 }
+                return false;
+            }
+
+            canvas.addEventListener('click', (e) => {
+                handleTrackPointerHit(e.clientX, e.clientY);
             });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    const hit = handleTrackPointerHit(e.touches[0].clientX, e.touches[0].clientY);
+                    if (hit) e.preventDefault();
+                }
+            }, { passive: false });
 
             rebuildTrackAgents();
             requestAnimationFrame(animateTracks);
@@ -3268,7 +3281,7 @@
             document.getElementById('kpi-percent').textContent = `${percent}%`;
             document.getElementById('kpi-progress-bar').style.width = `${percent}%`;
 
-            document.getElementById('header-progress-pill').textContent = `${unlockedCount.toLocaleString()}/${total.toLocaleString()} Desbloqueados`;
+            document.getElementById('header-progress-pill').textContent = `${unlockedCount.toLocaleString()}/${total.toLocaleString()}`;
             document.getElementById('tab-count-all').textContent = `(${total.toLocaleString()})`;
             document.getElementById('tab-count-unlocked').textContent = `(${unlockedCount.toLocaleString()})`;
             document.getElementById('tab-count-locked').textContent = `(${lockedCount.toLocaleString()})`;
