@@ -591,6 +591,21 @@
                         </div>
                     </div>
 
+                    <!-- Botón de Flash / Linterna en esquina superior derecha del visor -->
+                    <button
+                        id="btn-scanner-flash"
+                        type="button"
+                        onclick="toggleScannerFlash()"
+                        class="absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-black/75 hover:bg-black/90 border border-white/20 text-slate-200 text-xs font-bold backdrop-blur-md transition-all active:scale-95 cursor-pointer"
+                        title="Activar o apagar flash para iluminar el carro y su chasis"
+                    >
+                        <i id="flash-icon" data-lucide="zap-off" class="w-4 h-4 text-slate-300"></i>
+                        <span id="flash-label">Flash OFF</span>
+                    </button>
+
+                    <!-- Destello visual de pantalla al capturar con flash activo -->
+                    <div id="screen-flash-overlay" class="pointer-events-none fixed inset-0 z-[60] bg-white opacity-0 transition-opacity duration-200"></div>
+
                     <!-- Respaldo si no hay cámara disponible -->
                     <div id="scanner-fallback-box" class="hidden text-center px-5 py-4 space-y-3 z-10 bg-hw-navy/95 inset-0 absolute flex-col items-center justify-center">
                         <div class="w-11 h-11 rounded-2xl bg-amber-500/15 text-hw-fire flex items-center justify-center mx-auto">
@@ -1673,6 +1688,8 @@
         let tempCarPhoto = null;
         let tempBasePhoto = null;
         let scannerStream = null;
+        let scannerFlashOn = false;
+        let scannerHardwareTorchSupported = false;
 
         // Estado de la simulación 2D en Canvas
         let trackAgents = [];
@@ -3108,6 +3125,9 @@
             fallback.classList.add('hidden');
             fallback.classList.remove('flex');
             captureBtn.disabled = false;
+            scannerFlashOn = false;
+            scannerHardwareTorchSupported = false;
+            updateFlashButtonUI();
 
             stopScannerCamera();
 
@@ -3123,9 +3143,83 @@
                 });
                 video.srcObject = scannerStream;
                 await video.play();
+
+                // Detectar si la cámara trasera soporta linterna/flash físico (torch)
+                const videoTrack = scannerStream.getVideoTracks()[0];
+                if (videoTrack && typeof videoTrack.getCapabilities === 'function') {
+                    const caps = videoTrack.getCapabilities();
+                    if (caps && caps.torch) {
+                        scannerHardwareTorchSupported = true;
+                    }
+                }
             } catch (err) {
                 showScannerFallback('Permiso de cámara no concedido o cámara ocupada. Selecciona las 2 fotos desde tu dispositivo.');
             }
+        }
+
+        async function toggleScannerFlash() {
+            scannerFlashOn = !scannerFlashOn;
+            const video = document.getElementById('scanner-video');
+
+            // 1. Intentar activar la linterna LED real del teléfono si está soportada
+            if (scannerStream) {
+                const videoTrack = scannerStream.getVideoTracks()[0];
+                if (videoTrack && typeof videoTrack.applyConstraints === 'function') {
+                    try {
+                        await videoTrack.applyConstraints({
+                            advanced: [{ torch: scannerFlashOn }]
+                        });
+                        scannerHardwareTorchSupported = true;
+                    } catch (e) {
+                        scannerHardwareTorchSupported = false;
+                    }
+                }
+            }
+
+            // 2. Si el dispositivo no tiene LED torch (ej. PC o cámara frontal), aplicar refuerzo de iluminación en el visor
+            if (!scannerHardwareTorchSupported && video) {
+                video.style.filter = scannerFlashOn ? 'brightness(1.38) contrast(1.12)' : 'none';
+            } else if (video) {
+                video.style.filter = 'none';
+            }
+
+            updateFlashButtonUI();
+            showToast(
+                scannerFlashOn
+                    ? (scannerHardwareTorchSupported ? 'Flash LED activado para iluminar el modelo' : 'Luz de refuerzo activada')
+                    : 'Flash apagado',
+                'info'
+            );
+        }
+
+        function updateFlashButtonUI() {
+            const btn = document.getElementById('btn-scanner-flash');
+            const icon = document.getElementById('flash-icon');
+            const label = document.getElementById('flash-label');
+            if (!btn || !icon || !label) return;
+
+            if (scannerFlashOn) {
+                btn.className = 'absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-hw-fire text-slate-950 border border-amber-200 text-xs font-extrabold shadow-lg shadow-amber-500/40 transition-all active:scale-95 cursor-pointer';
+                icon.setAttribute('data-lucide', 'zap');
+                icon.className = 'w-4 h-4 text-slate-950 fill-slate-950';
+                label.textContent = 'Flash ON';
+            } else {
+                btn.className = 'absolute top-2.5 right-2.5 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-black/75 hover:bg-black/90 border border-white/20 text-slate-200 text-xs font-bold backdrop-blur-md transition-all active:scale-95 cursor-pointer';
+                icon.setAttribute('data-lucide', 'zap-off');
+                icon.className = 'w-4 h-4 text-slate-300';
+                label.textContent = 'Flash OFF';
+            }
+            lucide.createIcons();
+        }
+
+        function triggerScreenFlashPulse() {
+            if (!scannerFlashOn) return;
+            const overlay = document.getElementById('screen-flash-overlay');
+            if (!overlay) return;
+            overlay.style.opacity = '0.85';
+            setTimeout(() => {
+                overlay.style.opacity = '0';
+            }, 140);
         }
 
         function showScannerFallback(msg) {
@@ -3139,11 +3233,21 @@
 
         function stopScannerCamera() {
             if (scannerStream) {
-                scannerStream.getTracks().forEach(t => t.stop());
+                scannerStream.getTracks().forEach(t => {
+                    if (t.kind === 'video' && typeof t.applyConstraints === 'function') {
+                        t.applyConstraints({ advanced: [{ torch: false }] }).catch(() => {});
+                    }
+                    t.stop();
+                });
                 scannerStream = null;
             }
+            scannerFlashOn = false;
             const video = document.getElementById('scanner-video');
-            if (video) video.srcObject = null;
+            if (video) {
+                video.srcObject = null;
+                video.style.filter = 'none';
+            }
+            updateFlashButtonUI();
         }
 
         function closeScannerModal() {
@@ -3157,7 +3261,8 @@
             const video = document.getElementById('scanner-video');
             if (!scannerStream || !video.videoWidth || !video.videoHeight) return;
 
-            const compressed = compressImageSource(video, video.videoWidth, video.videoHeight, 760, 0.78);
+            triggerScreenFlashPulse();
+            const compressed = compressImageSource(video, video.videoWidth, video.videoHeight, 760, 0.78, scannerFlashOn && !scannerHardwareTorchSupported);
             processCapturedStepPhoto(compressed);
         }
 
@@ -3205,7 +3310,7 @@
             }
         }
 
-        function compressImageSource(source, srcW, srcH, maxSide, quality) {
+        function compressImageSource(source, srcW, srcH, maxSide, quality, applyDigitalBoost = false) {
             const canvas = document.getElementById('compress-canvas');
             let width = srcW;
             let height = srcH;
@@ -3223,7 +3328,9 @@
             canvas.width = width;
             canvas.height = height;
             const ctx = canvas.getContext('2d');
+            ctx.filter = applyDigitalBoost ? 'brightness(1.25) contrast(1.10)' : 'none';
             ctx.drawImage(source, 0, 0, width, height);
+            ctx.filter = 'none';
             return canvas.toDataURL('image/jpeg', quality);
         }
 
